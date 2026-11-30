@@ -83,10 +83,10 @@ export default function InsightsPage() {
             </div>
             <div className={styles.introPhotos}>
               <div className={styles.introPhotoLarge} data-insight-reveal>
-                <Image src="/images/insights/hydronic-electrification.webp" alt="Hydronic system equipment in a mechanical plant room" fill sizes="(min-width: 1000px) 65vw, 65vw" />
+                <Image src="/images/insights/resources-hvac-rooftop.webp" alt="HVAC technicians inspecting commercial rooftop cooling equipment" fill sizes="(min-width: 1000px) 65vw, 65vw" />
               </div>
               <div className={styles.introPhotoSmall} data-insight-reveal>
-                <Image src="/images/insights/mechanical-completion.webp" alt="Mechanical systems inside a commercial building" fill sizes="(min-width: 1000px) 30vw, 35vw" />
+                <Image src="/images/insights/resources-air-handling-check.webp" alt="HVAC technician measuring airflow beside an air-handling unit" fill sizes="(min-width: 1000px) 30vw, 35vw" />
               </div>
             </div>
           </div>
