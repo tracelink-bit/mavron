@@ -1,0 +1,65 @@
+.lightIntro {
+  background: #f5f7fa;
+}
+
+.lightIntro :global(.text-steel-200),
+.lightIntro :global(.text-steel-300),
+.lightIntro :global(.text-steel-500),
+.lightIntro :global(.prose-mav) :where(p, li) {
+  color: #475569;
+}
+
+.lightIntro :global(.prose-mav) :where(h2, h3) {
+  color: #071426;
+}
+
+.lightIntro :global(.surface) {
+  background: #fff;
+  border-color: #c0c0c0;
+}
+
+.lightIntro :global(.border-ink-700) {
+  border-color: #c0c0c0;
+}
+
+.lightIntro :global(.kicker),
+.lightScope :global(.kicker),
+.lightFaq :global(.kicker),
+.lightIntro :global(.text-copper-400) {
+  color: #1a2ffb;
+}
+
+.lightScope {
+  background: #fff;
+}
+
+.lightScope :global(.text-steel-50),
+.lightFaq :global(.text-steel-50) {
+  color: #071426;
+}
+
+.lightScope :global(.text-steel-400),
+.lightFaq :global(.text-steel-400) {
+  color: #475569;
+}
+
+.lightScope :global(.text-copper-400) {
+  color: #1a2ffb;
+}
+
+.lightScope :global(.border-ink-700),
+.lightFaq :global(.border-ink-700) {
+  border-color: #c0c0c0;
+}
+
+.lightScope :global(.bg-ink-700) {
+  background: #c0c0c0;
+}
+
+.lightScope :global(.bg-ink-900) {
+  background: #f5f7fa;
+}
+
+.lightFaq {
+  background: #f5f7fa;
+}

@@ -14,6 +14,7 @@ import {
 } from "@/components/ui";
 import { serviceBySlug, serviceSlugs, services } from "@/content/services";
 import { projectBySlug } from "@/content/projects";
+import styles from "./service-detail.module.css";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -50,6 +51,7 @@ export default async function ServicePage({
   const { slug } = await params;
   const service = serviceBySlug(slug);
   if (!service) notFound();
+  const isHvac = service.slug === "hvac-r";
 
   const crumbs = [
     { label: "Home", href: "/" },
@@ -90,7 +92,7 @@ export default async function ServicePage({
         </figure>
       </Section>
 
-      <Section className="!pt-0">
+      <Section className={`!pt-0 ${isHvac ? styles.lightIntro : ""}`}>
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <p className="text-lg leading-relaxed text-steel-200">{service.intro}</p>
@@ -140,7 +142,7 @@ export default async function ServicePage({
         </div>
       </Section>
 
-      <Section tone="raised">
+      <Section tone="raised" className={isHvac ? styles.lightScope : ""}>
         <SectionHead kicker="Inside the scope" title={`What ${service.navLabel} covers`} />
         <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-ink-700 bg-ink-700 sm:grid-cols-2 lg:grid-cols-3">
           {service.capabilities.map((c, index) => (
@@ -192,7 +194,7 @@ export default async function ServicePage({
         </Section>
       )}
 
-      <Section tone="deep">
+      <Section tone="deep" className={isHvac ? styles.lightFaq : ""}>
         <SectionHead kicker="Questions" title={`${service.navLabel} — common questions`} />
         <dl className="mt-10 divide-y divide-ink-700 border-y border-ink-700">
           {service.faqs.map((f) => (
