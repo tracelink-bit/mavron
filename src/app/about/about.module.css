@@ -1,0 +1,80 @@
+.lightStats {
+  background: #f5f7fa !important;
+}
+
+.lightStats :global(dl) {
+  border-color: #d7dce4;
+  background: #d7dce4;
+}
+
+.lightStats :global(dl > div) {
+  background: #fff;
+}
+
+.lightStats :global(.text-steel-100),
+.lightStory :global(.text-steel-50),
+.lightValues :global(.text-steel-50),
+.lightLocations :global(.text-steel-50) {
+  color: #071426;
+}
+
+.lightStats :global(.text-steel-500),
+.lightStory :global(.text-steel-400),
+.lightValues :global(.text-steel-400),
+.lightValues :global(.text-steel-300),
+.lightLocations :global(.text-steel-400),
+.lightLocations :global(.text-steel-300) {
+  color: #475569;
+}
+
+.lightStats :global(.text-copper-300),
+.lightStory :global(.text-copper-400),
+.lightValues :global(.text-copper-300) {
+  color: #1a2ffb;
+}
+
+.lightStory,
+.lightLocations {
+  background: #fff !important;
+}
+
+.lightValues {
+  background: #f5f7fa !important;
+}
+
+.lightStory :global(.kicker),
+.lightValues :global(.kicker),
+.lightLocations :global(.kicker) {
+  color: #1a2ffb;
+}
+
+.lightStory :global(ol) {
+  border-color: #c0c0c0;
+}
+
+.lightStory :global(ol li > span:first-child) {
+  border-color: #1a2ffb;
+  background: #fff;
+}
+
+.lightStory :global(ol li > span:first-child span) {
+  background: #1a2ffb;
+}
+
+.lightValues :global(.border-ink-700) {
+  border-color: #d7dce4;
+}
+
+.lightValues :global(.bg-ink-700) {
+  background: #d7dce4;
+}
+
+.lightValues :global(.bg-ink-900),
+.lightLocations :global(.surface) {
+  background: #fff;
+}
+
+.lightLocations :global(.surface) {
+  border-color: #d7dce4;
+  box-shadow: 0 12px 32px rgba(7, 20, 38, .05);
+}

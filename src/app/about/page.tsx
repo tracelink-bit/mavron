@@ -13,6 +13,7 @@ import {
 import { leadership, stats, story, values } from "@/content/company";
 import { offices } from "@/lib/site";
 import { breadcrumbSchema, graph, pageMeta } from "@/lib/seo";
+import styles from "./about.module.css";
 
 const crumbs = [
   { label: "Home", href: "/" },
@@ -42,11 +43,11 @@ export default function AboutPage() {
       </header>
       <Breadcrumbs items={crumbs} />
 
-      <Section tone="raised" className="!py-16">
+      <Section tone="raised" className={`!py-16 ${styles.lightStats}`}>
         <StatGrid items={stats} />
       </Section>
 
-      <Section>
+      <Section className={styles.lightStory}>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <SectionHead
@@ -106,7 +107,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section>
+      <Section className={styles.lightValues}>
         <SectionHead
           kicker="Values"
           title="Six rules we actually run the company on."
@@ -150,7 +151,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section>
+      <Section className={styles.lightLocations}>
         <SectionHead kicker="Where we are" title="Three locations, one coordination environment." />
         <EditorialPhoto
           src="/images/home-field/rooftop-unit.webp"
