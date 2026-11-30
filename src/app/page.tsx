@@ -18,6 +18,20 @@ export const metadata: Metadata = pageMeta({
 function Arrow({className=""}:{className?:string}) { return <svg className={className} width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" strokeWidth="1.4" /></svg>; }
 function SplitLink({href,children,outline=false}:{href:string;children:React.ReactNode;outline?:boolean}) {return <Link href={href} className={`split-link ${outline?"split-link-outline":""}`}><span>{children}</span><span><Arrow /></span></Link>;}
 function Words({children}:{children:string}) {return <span data-scroll-words>{children.split(" ").map((word,i)=><span className="scroll-word" key={`${word}-${i}`}>{word}{" "}</span>)}</span>;}
+const marqueeItems = [
+  { label: "HVAC-R Systems", href: "/services/hvac-r" },
+  { label: "Mechanical Installations", href: "/services" },
+  { label: "Maintenance & Service", href: "/services/warranty-aftercare" },
+  { label: "Commercial & Residential HVAC", href: "/services/hvac-r" },
+  { label: "Refrigeration", href: "/services/hvac-r" },
+  { label: "Ventilation & Air Distribution", href: "/services/hvac-r" },
+  { label: "Heating & Cooling", href: "/services/hvac-r" },
+  { label: "Ductwork", href: "/services/hvac-r" },
+  { label: "Sheet Metal", href: "/services/trade-partners" },
+  { label: "Plumbing", href: "/services/plumbing" },
+  { label: "Warranty & Aftercare", href: "/services/warranty-aftercare" },
+  { label: "Trade Partners", href: "/services/trade-partners" },
+];
 const fieldPhotos = [
   { src: "/images/home-field/overhead-crew.webp", alt: "Illustrative view of two HVAC mechanics checking an overhead duct connection", label: "Overhead installation" },
   { src: "/images/home-field/commissioning-inspection.webp", alt: "Illustrative view of an HVAC technician inspecting an open air-handling unit", label: "System inspection", videoSrc: "/videos/home-field/system-inspection.mp4" },
@@ -44,13 +58,13 @@ export default function HomePage() {
     <section className="services-marquee" aria-label="Mavron services">
       <div className="services-marquee-track">
         <ul className="services-marquee-set">
-          {services.map((service) => (
-            <li key={service.slug}><Link href={`/services/${service.slug}`}>{service.navLabel}</Link></li>
+          {marqueeItems.map((item) => (
+            <li key={item.label}><Link href={item.href}>{item.label}</Link></li>
           ))}
         </ul>
         <ul className="services-marquee-set" aria-hidden="true">
-          {services.map((service) => (
-            <li key={service.slug}><span>{service.navLabel}</span></li>
+          {marqueeItems.map((item) => (
+            <li key={item.label}><span>{item.label}</span></li>
           ))}
         </ul>
       </div>
