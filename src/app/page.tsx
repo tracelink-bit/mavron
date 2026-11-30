@@ -19,10 +19,10 @@ function Arrow({className=""}:{className?:string}) { return <svg className={clas
 function SplitLink({href,children,outline=false}:{href:string;children:React.ReactNode;outline?:boolean}) {return <Link href={href} className={`split-link ${outline?"split-link-outline":""}`}><span>{children}</span><span><Arrow /></span></Link>;}
 function Words({children}:{children:string}) {return <span data-scroll-words>{children.split(" ").map((word,i)=><span className="scroll-word" key={`${word}-${i}`}>{word}{" "}</span>)}</span>;}
 const fieldPhotos = [
-  { src: "/images/home-field/overhead-crew.webp", alt: "Illustrative view of two HVAC mechanics checking an overhead duct connection", label: "Overhead installation", videoSrc: "/videos/home-field/overhead-installation.mp4" },
+  { src: "/images/home-field/overhead-crew.webp", alt: "Illustrative view of two HVAC mechanics checking an overhead duct connection", label: "Overhead installation" },
   { src: "/images/home-field/commissioning-inspection.webp", alt: "Illustrative view of an HVAC technician inspecting an open air-handling unit", label: "System inspection", videoSrc: "/videos/home-field/system-inspection.mp4" },
   { src: "/images/home-field/air-distribution.webp", alt: "Illustrative view of suspended fabric-jacketed air distribution ducts", label: "Air distribution", videoSrc: "/videos/home-field/air-distribution.mp4" },
-  { src: "/images/home-field/coordination-plans.webp", alt: "Illustrative view of mechanical team members reviewing installation drawings in a plant room", label: "Coordinated installation", videoSrc: "/videos/home-field/overhead-installation.mp4" },
+  { src: "/images/home-field/installation-team.webp", alt: "Illustrative view of two mechanics on a lift installing supported overhead pipework", label: "Coordinated installation", videoSrc: "/videos/home-field/overhead-installation.mp4" },
   { src: "/images/home-field/rooftop-unit.webp", alt: "Illustrative view of tradespeople positioning a rooftop HVAC unit", label: "Rooftop plant", videoSrc: "/videos/home-field/rooftop-plant.mp4" },
   { src: "/images/home-field/commissioning-gauges.webp", alt: "Illustrative view of a technician checking HVAC commissioning gauges", label: "Testing and balancing", videoSrc: "/videos/home-field/testing-balancing.mp4" },
 ];

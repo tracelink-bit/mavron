@@ -7,7 +7,7 @@ type HomeFieldVideoProps = {
   src: string;
   alt: string;
   label: string;
-  videoSrc: string;
+  videoSrc?: string;
   index: number;
 };
 
@@ -29,7 +29,7 @@ export function HomeFieldVideo({ src, alt, label, videoSrc, index }: HomeFieldVi
     }, { rootMargin: "300px 0px" });
     observer.observe(frame);
     return () => observer.disconnect();
-  }, []);
+  }, [videoSrc]);
 
   function playVideo() {
     const video = videoRef.current;
@@ -55,16 +55,18 @@ export function HomeFieldVideo({ src, alt, label, videoSrc, index }: HomeFieldVi
         onMouseLeave={stopVideo}
       >
         <Image src={src} alt={alt} fill sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw" />
-        <video
-          ref={videoRef}
-          src={videoSrc}
-          muted
-          playsInline
-          preload="none"
-          aria-hidden="true"
-          onPlaying={() => setShowVideo(true)}
-          onError={() => setShowVideo(false)}
-        />
+        {videoSrc && (
+          <video
+            ref={videoRef}
+            src={videoSrc}
+            muted
+            playsInline
+            preload="none"
+            aria-hidden="true"
+            onPlaying={() => setShowVideo(true)}
+            onError={() => setShowVideo(false)}
+          />
+        )}
       </div>
       <figcaption><span>{String(index + 1).padStart(2, "0")}</span><span>{label}</span></figcaption>
     </figure>
