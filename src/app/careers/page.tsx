@@ -48,9 +48,9 @@ export default function CareersPage() {
       <Section className="tm-mint-section tm-career-intro">
         <div className="tm-section-intro"><span>01 / Life at Mavron</span><h2>Good work is built together.</h2><p>We value practical knowledge, careful execution and people who look out for their crew.</p></div>
         <div className="tm-career-gallery">
-          <div><Image src="/images/people/hvac-r-portrait.webp" alt="Illustrative HVAC-R technician" fill sizes="(max-width: 767px) 100vw, 33vw" /></div>
-          <div><Image src="/images/people/plumbing-portrait.webp" alt="Illustrative plumbing professional" fill sizes="(max-width: 767px) 100vw, 33vw" /></div>
-          <div><Image src="/images/home-field/commissioning-inspection.webp" alt="Illustrative technician inspecting HVAC equipment" fill sizes="(max-width: 767px) 100vw, 33vw" /></div>
+          <div><Image src="/images/careers-rooftop-training.webp" alt="HVAC apprentice and technician inspecting rooftop equipment" fill sizes="(max-width: 767px) 100vw, 33vw" style={{ objectPosition: "35% center" }} /></div>
+          <div><Image src="/images/careers-hydronic-installation.webp" alt="Mechanical fitters installing a hydronic pipe connection" fill sizes="(max-width: 767px) 100vw, 33vw" /></div>
+          <div><Image src="/images/careers-airflow-commissioning.webp" alt="HVAC technician measuring airflow during commissioning" fill sizes="(max-width: 767px) 100vw, 33vw" /></div>
         </div>
       </Section>
 

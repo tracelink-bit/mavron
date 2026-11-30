@@ -30,22 +30,22 @@ const routes = [
     title: "Start a project",
     body: "Tenders, design-assist packages, plant replacement in occupied buildings, or a problem you want a second opinion on.",
     contact: site.email,
-    image: "/images/home-field/installation-team.webp",
-    alt: "Illustrative mechanical installation team at work",
+    image: "/images/contact-project-planning.webp",
+    alt: "Mechanical project manager reviewing HVAC plans with a building owner",
   },
   {
     title: "Careers",
     body: "Apprenticeships, journeypersons, HVAC-R technicians and project delivery. General applications welcome.",
     contact: site.careersEmail,
-    image: "/images/people/hvac-r-portrait.webp",
-    alt: "Illustrative portrait of an HVAC-R professional",
+    image: "/images/contact-careers-workshop.webp",
+    alt: "HVAC apprentice and technician discussing a ventilation assembly in a workshop",
   },
   {
     title: "Partnerships",
     body: "Trade partners, suppliers, consultants and owners' representatives who want to work with our mechanical teams.",
     contact: site.partnersEmail,
-    image: "/images/people/trade-partners.webp",
-    alt: "Illustrative portrait of a mechanical trade partner",
+    image: "/images/contact-partnerships-hvac.webp",
+    alt: "Mechanical contractor and equipment partner reviewing a commercial heat pump",
   },
 ];
 
