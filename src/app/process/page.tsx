@@ -53,14 +53,14 @@ export default function ProcessPage() {
       <Section>
         <div className="editorial-pair mb-14">
           <EditorialPhoto
-            src="/images/insights/hydronic-electrification.webp"
-            alt="Illustrative mechanical plant with a technician checking equipment"
+            src="/images/process-hvac-system.webp"
+            alt="Technician reviewing HVAC plant equipment and hydronic system readings"
             caption="01 / Understand the system"
             className="editorial-photo-wide"
           />
           <EditorialPhoto
-            src="/images/home-field/installation-team.webp"
-            alt="Illustrative mechanics installing overhead services from a lift"
+            src="/images/process-hvac-installation.webp"
+            alt="HVAC crew coordinating and installing suspended ventilation ductwork"
             caption="02 / Coordinate the installation"
             className="editorial-photo-wide"
           />

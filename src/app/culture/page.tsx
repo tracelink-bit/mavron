@@ -34,7 +34,7 @@ export default function CulturePage() {
     <>
       <JsonLd data={graph(breadcrumbSchema(crumbs))} />
       <header className="tm-page-hero tm-culture-hero">
-        <Image src="/images/home-field/installation-team.webp" alt="Illustrative mechanical crew working together on overhead installation" fill priority sizes="100vw" className="tm-page-hero-image" />
+        <Image src="/images/culture-hvac-mentorship.webp" alt="HVAC technician mentoring an apprentice beside air-handling equipment" fill priority sizes="100vw" className="tm-page-hero-image" />
         <div className="tm-page-hero-shade" />
         <div className="container-x tm-page-hero-content">
           <p className="tm-eyebrow">People & culture</p>
