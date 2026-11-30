@@ -15,6 +15,25 @@ import {
 import { serviceBySlug, serviceSlugs, services } from "@/content/services";
 import { projectBySlug } from "@/content/projects";
 import styles from "./service-detail.module.css";
+
+const scopeCopy: Record<string, { title: string; lead: string }> = {
+  "hvac-r": {
+    title: "Performance in every space.",
+    lead: "From central plant to the last diffuser, the whole system is planned to work together.",
+  },
+  plumbing: {
+    title: "Every connection counts.",
+    lead: "Water, gas and drainage systems built for the life of the building.",
+  },
+  "warranty-aftercare": {
+    title: "The work continues after handover.",
+    lead: "A dedicated team keeps systems performing once people move in.",
+  },
+  "trade-partners": {
+    title: "Specialists working as one.",
+    lead: "The connected trades behind a complete mechanical scope, coordinated from day one.",
+  },
+};
 import {
   breadcrumbSchema,
   faqSchema,
@@ -142,29 +161,40 @@ export default async function ServicePage({
         </div>
       </Section>
 
-      <Section tone="raised" className={hasLightSections ? styles.lightScope : ""}>
-        <SectionHead kicker="Inside the scope" title={`What ${service.navLabel} covers`} />
-        <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-ink-700 bg-ink-700 sm:grid-cols-2 lg:grid-cols-3">
+      <Section tone="raised" className={`${styles.scopeSection} ${hasLightSections ? styles.lightScope : ""}`}>
+        <div className={styles.scopeIntro}>
+          <div>
+            <p className={styles.scopeEyebrow}>Inside the scope <span aria-hidden="true">/</span> {service.navLabel}</p>
+            <h2 className={styles.scopeTitle}>{scopeCopy[service.slug].title}</h2>
+          </div>
+          <p className={styles.scopeLead}>{scopeCopy[service.slug].lead}</p>
+        </div>
+        <div className={styles.scopeMeta} aria-hidden="true">
+          <span>Areas of delivery</span>
+          <span>{String(service.capabilities.length).padStart(2, "0")} capabilities</span>
+        </div>
+        <div className={`${styles.scopeGrid} ${service.capabilities.length === 5 ? styles.fiveCards : ""}`}>
           {service.capabilities.map((c, index) => (
-            <article key={c.title} className="group flex flex-col bg-ink-900">
+            <article key={c.title} className={`${styles.scopeCard} ${c.image ? styles.hasImage : ""}`}>
               {c.image && (
-                <div className="relative aspect-[8/5] overflow-hidden bg-ink-800">
+                <div className={styles.scopePhoto}>
                   <Image
                     src={c.image}
                     alt={c.imageAlt ?? c.title}
                     fill
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
-                  <span className="absolute bottom-3 left-4 bg-ink-950/75 px-2 py-1 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-steel-100 backdrop-blur-sm">
+                  <span className={styles.scopePhotoNote}>
                     Illustrative image
                   </span>
                 </div>
               )}
-              <div className="flex-1 p-7">
-                {c.image && <span className="mb-5 block font-mono text-[0.62rem] tracking-[0.16em] text-copper-400">0{index + 1} / 0{service.capabilities.length}</span>}
-                <h3 className="text-base font-semibold text-steel-50">{c.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-steel-400">{c.body}</p>
+              <div className={styles.scopeCardContent}>
+                <span className={styles.scopeNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                </div>
               </div>
             </article>
           ))}

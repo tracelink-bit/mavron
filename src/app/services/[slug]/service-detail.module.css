@@ -33,33 +33,203 @@
   background: #fff;
 }
 
-.lightScope :global(.text-steel-50),
 .lightFaq :global(.text-steel-50) {
   color: #071426;
 }
 
-.lightScope :global(.text-steel-400),
 .lightFaq :global(.text-steel-400) {
   color: #475569;
 }
 
-.lightScope :global(.text-copper-400) {
-  color: #1a2ffb;
-}
-
-.lightScope :global(.border-ink-700),
 .lightFaq :global(.border-ink-700) {
   border-color: #c0c0c0;
 }
 
-.lightScope :global(.bg-ink-700) {
-  background: #c0c0c0;
-}
-
-.lightScope :global(.bg-ink-900) {
-  background: #f5f7fa;
-}
-
 .lightFaq {
   background: #f5f7fa;
+}
+
+.scopeSection {
+  --scope-text: #f5f7fa;
+  --scope-muted: #b8c6d4;
+  --scope-accent: #9aa3ff;
+  --scope-card: #151f2d;
+  --scope-rule: #3a4657;
+}
+
+.lightScope {
+  --scope-text: #071426;
+  --scope-muted: #475569;
+  --scope-accent: #1a2ffb;
+  --scope-card: #f5f7fa;
+  --scope-rule: #c0c0c0;
+}
+
+.scopeIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, .7fr);
+  gap: clamp(30px, 6vw, 100px);
+  align-items: end;
+  padding-bottom: clamp(32px, 4vw, 58px);
+}
+
+.scopeEyebrow,
+.scopeMeta {
+  color: var(--scope-accent);
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.scopeEyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  margin: 0 14px 4px 0;
+  background: currentColor;
+}
+
+.scopeEyebrow span { margin: 0 8px; opacity: .65; }
+
+.scopeTitle {
+  max-width: 850px;
+  margin-top: 24px;
+  color: var(--scope-text);
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6.8vw, 7.4rem);
+  font-weight: 500;
+  letter-spacing: -.07em;
+  line-height: .96;
+  text-wrap: balance;
+}
+
+.scopeLead {
+  max-width: 370px;
+  padding-bottom: 8px;
+  color: var(--scope-muted);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.scopeMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--scope-rule);
+  padding: 18px 0;
+  color: var(--scope-muted);
+  font-size: .62rem;
+}
+
+.scopeGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--scope-rule);
+  border-radius: 4px;
+  background: var(--scope-rule);
+}
+
+.scopeCard {
+  display: flex;
+  grid-column: span 2;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--scope-card);
+  transition: background-color .25s ease;
+}
+
+.fiveCards .scopeCard:nth-last-child(-n + 2) { grid-column: span 3; }
+
+.scopeCard:hover { background: color-mix(in srgb, var(--scope-card) 90%, var(--scope-accent)); }
+
+.scopePhoto {
+  position: relative;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  background: #242830;
+}
+
+.scopePhoto img {
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+
+.scopeCard:hover .scopePhoto img { transform: scale(1.035); }
+
+.scopePhotoNote {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  padding: 5px 8px;
+  background: #071426c9;
+  color: #f5f7fa;
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.scopeCardContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  min-height: 250px;
+  padding: clamp(24px, 2.7vw, 42px);
+}
+
+.hasImage .scopeCardContent { min-height: 225px; }
+
+.scopeNumber {
+  color: var(--scope-accent);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+
+.scopeCard h3 {
+  color: var(--scope-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+.scopeCard p {
+  max-width: 48ch;
+  margin-top: 12px;
+  color: var(--scope-muted);
+  font-size: .91rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 1023px) {
+  .scopeIntro { grid-template-columns: 1fr; gap: 24px; }
+  .scopeLead { max-width: 58ch; }
+  .scopeCard,
+  .fiveCards .scopeCard:nth-last-child(-n + 2) { grid-column: span 3; }
+  .fiveCards .scopeCard:last-child { grid-column: span 6; }
+}
+
+@media (max-width: 639px) {
+  .scopeTitle { font-size: clamp(2.9rem, 13vw, 4.5rem); }
+  .scopeCard,
+  .fiveCards .scopeCard:nth-last-child(-n + 2),
+  .fiveCards .scopeCard:last-child { grid-column: span 6; }
+  .scopeCardContent,
+  .hasImage .scopeCardContent { min-height: 210px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scopeCard,
+  .scopePhoto img { transition: none; }
 }
