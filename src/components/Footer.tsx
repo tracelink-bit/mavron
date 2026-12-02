@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
+import { FooterSignoff } from "./FooterSignoff";
 import { footerNav, offices, serviceAreas, site } from "@/lib/site";
 
 export function Footer() {
@@ -128,6 +129,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+      <FooterSignoff />
     </footer>
   );
 }
