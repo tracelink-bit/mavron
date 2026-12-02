@@ -11,25 +11,34 @@ const portraits = [
   { slug: "trade-partners", title: "Trade Partners", line: "Every trade working together.", image: "/images/people/trade-partners.webp", video: "/videos/people/trade-partners.mp4", alt: "Illustrative portrait of a construction coordination lead on site" },
 ] as const;
 
-const loopCards = [...portraits, ...portraits.slice(0, 4)];
+const loopStart = portraits.length;
+const loopCards = [...portraits, ...portraits, ...portraits];
 
 export function PeopleCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
-  const [stride, setStride] = useState(0);
-  const [animate, setAnimate] = useState(true);
+  const [index, setIndex] = useState<number>(loopStart);
+  const [layout, setLayout] = useState({ stride: 0, cardWidth: 0, viewportWidth: 0, paddingLeft: 0 });
+  const [animate, setAnimate] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const track = trackRef.current;
     const first = track?.querySelector<HTMLElement>(".portrait-card");
-    if (!track || !first) return;
-    const measure = () => setStride(first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || "0"));
+    const viewport = track?.parentElement;
+    if (!track || !first || !viewport) return;
+    const measure = () => setLayout({
+      stride: first.offsetWidth + parseFloat(getComputedStyle(track).gap || "0"),
+      cardWidth: first.offsetWidth,
+      viewportWidth: viewport.clientWidth,
+      paddingLeft: parseFloat(getComputedStyle(track).paddingLeft || "0"),
+    });
     const observer = new ResizeObserver(measure);
     observer.observe(first);
+    observer.observe(viewport);
     measure();
-    return () => observer.disconnect();
+    const frame = requestAnimationFrame(() => setAnimate(true));
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, []);
 
   useEffect(() => {
@@ -88,29 +97,24 @@ export function PeopleCarousel() {
 
   const goTo = (next: number) => {
     setAnimate(true);
-    setIndex((next + portraits.length) % portraits.length);
+    setIndex(loopStart + next);
   };
 
   const goNext = () => {
     setAnimate(true);
-    setIndex((current) => reducedMotion ? (current + 1) % portraits.length : current + 1);
+    setIndex((current) => reducedMotion && current === loopStart + portraits.length - 1 ? loopStart : Math.min(current + 1, loopStart + portraits.length));
   };
 
   const goPrevious = () => {
-    if (index % portraits.length === 0) {
-      setAnimate(false);
-      setIndex(portraits.length - 1);
-      requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
-    } else {
-      setAnimate(true);
-      setIndex((current) => current - 1);
-    }
+    setAnimate(true);
+    setIndex((current) => reducedMotion && current === loopStart ? loopStart + portraits.length - 1 : Math.max(current - 1, loopStart - 1));
   };
 
   const onSlideEnd = (event: React.TransitionEvent<HTMLDivElement>) => {
-    if (event.target !== event.currentTarget || event.propertyName !== "transform" || index !== portraits.length) return;
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
+    if (index !== loopStart - 1 && index !== loopStart + portraits.length) return;
     setAnimate(false);
-    setIndex(0);
+    setIndex(index === loopStart - 1 ? loopStart + portraits.length - 1 : loopStart);
     requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
   };
 
@@ -131,9 +135,9 @@ export function PeopleCarousel() {
       </div>
 
       <div className="people-carousel-viewport">
-        <div ref={trackRef} className={`people-carousel-track ${animate && !reducedMotion ? "is-animated" : ""}`} style={{ transform: `translate3d(${-index * stride}px, 0, 0)` }} onTransitionEnd={onSlideEnd} aria-live="off">
+        <div ref={trackRef} className={`people-carousel-track ${animate && !reducedMotion ? "is-animated" : ""}`} style={{ transform: `translate3d(${layout.viewportWidth / 2 - layout.cardWidth / 2 - layout.paddingLeft - index * layout.stride}px, 0, 0)`, visibility: layout.stride ? "visible" : "hidden" }} onTransitionEnd={onSlideEnd} aria-live="off">
           {loopCards.map((portrait, position) => {
-            const duplicate = position >= portraits.length;
+            const duplicate = position < loopStart || position >= loopStart + portraits.length;
             const active = position === index;
             const content = <>
               <Image src={portrait.image} alt={duplicate ? "" : portrait.alt} fill sizes="(max-width: 767px) 78vw, (max-width: 1100px) 35vw, 27vw" />
@@ -143,7 +147,7 @@ export function PeopleCarousel() {
               <span className="portrait-card-shade" aria-hidden="true" />
               <span className="portrait-card-copy"><span className="portrait-card-number">0{position % portraits.length + 1} / {String(portraits.length).padStart(2, "0")}</span><strong>{portrait.title}</strong><span>{portrait.line}</span></span>
             </>;
-            return duplicate ? <div key={`copy-${portrait.slug}`} className={`portrait-card ${active ? "is-active" : ""}`} aria-hidden="true">{content}</div> : <Link key={portrait.slug} href={`/services/${portrait.slug}`} className={`portrait-card ${active ? "is-active" : ""}`} aria-label={`Explore ${portrait.title} services`}>{content}</Link>;
+            return duplicate ? <div key={`copy-${position}-${portrait.slug}`} className={`portrait-card ${active ? "is-active" : ""}`} aria-hidden="true">{content}</div> : <Link key={portrait.slug} href={`/services/${portrait.slug}`} className={`portrait-card ${active ? "is-active" : ""}`} aria-label={`Explore ${portrait.title} services`}>{content}</Link>;
           })}
         </div>
       </div>
