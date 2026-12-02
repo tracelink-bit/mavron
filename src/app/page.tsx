@@ -37,7 +37,7 @@ const fieldPhotos = [
   { src: "/images/home-field/overhead-crew.webp", alt: "Illustrative view of two HVAC mechanics checking an overhead duct connection", label: "Overhead installation" },
   { src: "/images/home-field/commissioning-inspection.webp", alt: "Illustrative view of an HVAC technician inspecting an open air-handling unit", label: "System inspection", videoSrc: "/videos/home-field/system-inspection.mp4" },
   { src: "/images/home-field/air-distribution.webp", alt: "Illustrative view of suspended fabric-jacketed air distribution ducts", label: "Air distribution", videoSrc: "/videos/home-field/air-distribution.mp4" },
-  { src: "/images/home-field/installation-team.webp", alt: "Illustrative view of two mechanics on a lift installing supported overhead pipework", label: "Coordinated installation", videoSrc: "/videos/home-field/overhead-installation.mp4" },
+  { src: "/images/home-field/overhead-video-poster.webp", alt: "Illustrative view of a mechanic on a lift installing supported overhead pipework", label: "Coordinated installation", videoSrc: "/videos/home-field/overhead-installation.mp4" },
   { src: "/images/home-field/rooftop-unit.webp", alt: "Illustrative view of tradespeople positioning a rooftop HVAC unit", label: "Rooftop plant", videoSrc: "/videos/home-field/rooftop-plant.mp4" },
   { src: "/images/home-field/commissioning-gauges.webp", alt: "Illustrative view of a technician checking HVAC commissioning gauges", label: "Testing and balancing", videoSrc: "/videos/home-field/testing-balancing.mp4" },
 ];
