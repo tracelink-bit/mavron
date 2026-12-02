@@ -37,7 +37,7 @@ export default function AboutPage() {
         <div className="tm-page-hero-shade" />
         <div className="container-x tm-page-hero-content">
           <p className="tm-eyebrow">Company / About Mavron</p>
-          <h1>Built on better<br />coordination.</h1>
+          <h1>Built on expertise.<br />Driven by Precision</h1>
           <p>From a rented bay in Burnaby to complex mechanical work across British Columbia, careful coordination has shaped how we build.</p>
         </div>
       </header>
