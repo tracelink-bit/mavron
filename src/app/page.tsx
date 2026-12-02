@@ -34,7 +34,7 @@ const marqueeItems = [
   { label: "Trade Partners", href: "/services/trade-partners" },
 ];
 const fieldPhotos = [
-  { src: "/images/home-field/overhead-crew.webp", alt: "Illustrative view of two HVAC mechanics checking an overhead duct connection", label: "Overhead installation" },
+  { src: "/images/home-field/industrial-gym-ductwork.webp", alt: "Industrial gym with exposed HVAC ductwork and electric blue lighting", label: "Overhead installation" },
   { src: "/images/home-field/commissioning-inspection.webp", alt: "Illustrative view of an HVAC technician inspecting an open air-handling unit", label: "System inspection", videoSrc: "/videos/home-field/system-inspection.mp4" },
   { src: "/images/home-field/air-distribution.webp", alt: "Illustrative view of suspended fabric-jacketed air distribution ducts", label: "Air distribution", videoSrc: "/videos/home-field/air-distribution.mp4" },
   { src: "/images/home-field/overhead-video-poster.webp", alt: "Illustrative view of a mechanic on a lift installing supported overhead pipework", label: "Coordinated installation", videoSrc: "/videos/home-field/overhead-installation.mp4" },
