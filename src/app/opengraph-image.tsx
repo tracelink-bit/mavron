@@ -17,7 +17,7 @@ export default async function OgImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           background:
-            "linear-gradient(135deg, #071426 0%, #242830 62%, #1423C9 100%)",
+            "linear-gradient(135deg, #071426 0%, #242830 62%, #1A2FFB 100%)",
           padding: 72,
           fontFamily: "sans-serif",
         }}

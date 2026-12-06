@@ -100,7 +100,7 @@ export default function ContactPage() {
           </div>
 
           <aside>
-            <div className="tm-aside-image"><Image src="/images/services/hvac-r.webp" alt="Illustrative HVAC-R mechanical work" fill sizes="(max-width: 1023px) 100vw, 40vw" /></div>
+            <div className="tm-aside-image"><Image src="/images/editorial/contact-planning.webp" alt="Illustrative building owner and mechanical manager discussing HVAC plans" fill sizes="(max-width: 1023px) 100vw, 40vw" /></div>
             <h2 className="kicker">Offices</h2>
             <div className="mt-6 space-y-5">
               {offices.map((o) => (

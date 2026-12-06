@@ -40,7 +40,7 @@ export default function ProcessPage() {
         })}
       />
       <header className="tm-page-hero tm-process-hero">
-        <Image src="/images/insights/mechanical-completion.webp" alt="Illustrative mechanical installation and pipework in a commercial building" fill priority sizes="100vw" className="tm-page-hero-image" />
+        <Image src="/images/editorial/process-plant.webp" alt="Illustrative completed commercial mechanical plant room" fill priority sizes="100vw" className="tm-page-hero-image" />
         <div className="tm-page-hero-shade" />
         <div className="container-x tm-page-hero-content">
           <p className="tm-eyebrow">The Mavron Method</p>
@@ -109,8 +109,8 @@ export default function ProcessPage() {
           lead="Early decisions about equipment, routes and access help crews work safely and reduce avoidable changes during construction."
         />
         <EditorialPhoto
-          src="/images/home-field/commissioning-gauges.webp"
-          alt="Illustrative technician checking HVAC commissioning gauges"
+          src="/images/editorial/process-gauges.webp"
+          alt="Illustrative technician checking digital pressure readings in a mechanical plant"
           caption="03 / Test performance before handover"
           className="editorial-photo-wide mt-10"
           sizes="100vw"

@@ -75,7 +75,7 @@ export function Header() {
                 aria-expanded={item.children ? openMenu === item.label : undefined}
                 className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-2 text-[0.85rem] font-medium transition-colors ${
                   isActive(item.href)
-                    ? "text-copper-300"
+                    ? "text-steel-50 underline decoration-copper-500 decoration-2 underline-offset-[9px]"
                     : "text-steel-200 hover:text-steel-50"
                 }`}
               >

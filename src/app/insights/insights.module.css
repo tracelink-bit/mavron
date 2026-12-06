@@ -226,7 +226,7 @@
 }
 
 .storyNav a:hover { background: #07142666; color: #F5F7FA; }
-.storyNav a[aria-current="location"] { background: #071426af; color: #9AA3FF; backdrop-filter: blur(10px); }
+.storyNav a[aria-current="location"] { background: #071426af; color: #1A2FFB; backdrop-filter: blur(10px); }
 
 .storyPanels { position: relative; margin-top: -100svh; }
 
@@ -287,7 +287,7 @@
   text-transform: uppercase;
 }
 
-.storyMeta span:first-child { color: #9AA3FF; }
+.storyMeta span:first-child { color: #1A2FFB; }
 .storyMeta i { width: 40px; height: 1px; background: #F5F7FA6e; }
 
 .story h2 {
@@ -326,7 +326,7 @@
   transition: border-color 250ms ease, color 250ms ease;
 }
 
-.storyFoot a:hover { color: #9AA3FF; border-color: #9AA3FF; }
+.storyFoot a:hover { color: #1A2FFB; border-color: #1A2FFB; }
 .storyFoot a span { font-size: 20px; font-weight: 400; letter-spacing: 0; }
 .storyFoot > span { color: #F5F7FAa8; font-size: 12px; letter-spacing: .03em; }
 
@@ -345,7 +345,7 @@
 }
 
 .closingKicker {
-  color: #1423C9;
+  color: #1A2FFB;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .26em;
@@ -372,7 +372,7 @@
   transition: background-color 250ms ease;
 }
 
-.closingAside a:hover { background: #1423C9; }
+.closingAside a:hover { background: #1A2FFB; }
 .closingAside a span { font-size: 19px; font-weight: 400; letter-spacing: 0; }
 
 @keyframes curtainOpen {

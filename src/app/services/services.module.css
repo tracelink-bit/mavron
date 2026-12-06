@@ -63,7 +63,7 @@
 
 .heroKicker,
 .overline {
-  color: #1423C9;
+  color: #1A2FFB;
   font-size: clamp(11px, 1vw, 15px);
   font-weight: 750;
   letter-spacing: .22em;
@@ -326,7 +326,7 @@
 }
 
 .panelLink span { font-size: 19px; font-weight: 400; letter-spacing: 0; }
-.panelLink:hover { color: #9AA3FF; border-color: #9AA3FF; }
+.panelLink:hover { color: #1A2FFB; border-color: #1A2FFB; }
 
 .closing {
   display: grid;
@@ -358,7 +358,7 @@
 }
 
 .closingButton { background: var(--accent); color: #F5F7FA; }
-.closingButton:hover { background: #1423C9; }
+.closingButton:hover { background: #1A2FFB; }
 .closingSecondary { margin-left: 8px; padding-inline: 0; color: #64748B; }
 .closingSecondary:hover { color: var(--accent); }
 .closingButton span,

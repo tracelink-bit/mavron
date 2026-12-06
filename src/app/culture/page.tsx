@@ -56,14 +56,14 @@ export default function CulturePage() {
         </div>
         <div className="editorial-pair mt-12">
           <EditorialPhoto
-            src="/images/people/hvac-r-portrait.webp"
-            alt="Illustrative portrait of an HVAC-R professional near rooftop equipment"
+            src="/images/editorial/culture-hvac.webp"
+            alt="Illustrative portrait of an HVAC technician at a commercial installation"
             caption="Knowledge shared on the job"
             className="editorial-photo-portrait"
           />
           <EditorialPhoto
-            src="/images/people/plumbing-portrait.webp"
-            alt="Illustrative portrait of a plumbing professional in a mechanical room"
+            src="/images/editorial/culture-plumbing.webp"
+            alt="Illustrative portrait of a plumber installing copper pipework"
             caption="Skill built through practice"
             className="editorial-photo-portrait"
           />
@@ -88,8 +88,8 @@ export default function CulturePage() {
           lead="Mechanical construction involves work at height, lifting and complex shared spaces. Our crews plan access, review risks and coordinate with other trades before work begins."
         />
         <EditorialPhoto
-          src="/images/home-field/commissioning-inspection.webp"
-          alt="Illustrative technician inspecting HVAC equipment while wearing safety gear"
+          src="/images/editorial/culture-inspection.webp"
+          alt="Illustrative technicians measuring airflow in a commercial corridor"
           caption="Careful checks are part of the work"
           className="editorial-photo-wide mt-10"
           sizes="100vw"

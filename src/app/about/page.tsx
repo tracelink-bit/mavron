@@ -33,7 +33,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={graph(breadcrumbSchema(crumbs), { "@type": "AboutPage", name: "About Mavron Mechanical Group" })} />
       <header className="tm-page-hero tm-about-hero">
-        <Image src="/images/construction.webp" alt="Illustrative British Columbia construction site at sunset" fill priority sizes="100vw" className="tm-page-hero-image" />
+        <Image src="/images/editorial/about-construction.webp" alt="Illustrative commercial construction site in British Columbia at sunrise" fill priority sizes="100vw" className="tm-page-hero-image" />
         <div className="tm-page-hero-shade" />
         <div className="container-x tm-page-hero-content">
           <p className="tm-eyebrow">Company / About Mavron</p>
@@ -55,8 +55,8 @@ export default function AboutPage() {
               title="How we got from a bay in Burnaby to here."
             />
             <EditorialPhoto
-              src="/images/home-field/installation-overhead.webp"
-              alt="Illustrative mechanics coordinating overhead pipe installation on site"
+              src="/images/editorial/about-technician.webp"
+              alt="Illustrative HVAC technician inspecting a hydronic pipe manifold"
               caption="The work behind every connection"
               className="editorial-photo-tall mt-10"
             />
@@ -114,7 +114,7 @@ export default function AboutPage() {
           lead="Not a poster in the lunchroom. These are the decisions we defend when defending them costs us something."
         />
         <EditorialPhoto
-          src="/images/home-field/air-distribution.webp"
+          src="/images/editorial/about-air-distribution.webp"
           alt="Illustrative finished overhead air distribution in a bright commercial space"
           caption="Details that become part of the building"
           className="editorial-photo-wide mt-10"
@@ -154,8 +154,8 @@ export default function AboutPage() {
       <Section className={styles.lightLocations}>
         <SectionHead kicker="Where we are" title="Three locations, one coordination environment." />
         <EditorialPhoto
-          src="/images/home-field/rooftop-unit.webp"
-          alt="Illustrative mechanics positioning a rooftop HVAC unit"
+          src="/images/editorial/about-rooftop.webp"
+          alt="Illustrative commercial rooftop HVAC plant in British Columbia"
           caption="Coordinated work across British Columbia"
           className="editorial-photo-wide mt-10"
           sizes="100vw"
