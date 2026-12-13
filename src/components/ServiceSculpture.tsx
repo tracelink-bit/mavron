@@ -75,32 +75,64 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
       brushed.needsUpdate = true;
       satin.roughnessMap = brushed;
       chrome.roughnessMap = brushed;
-      const panelGeometry = new RoundedBoxGeometry(1, 1, 1, 3, .028);
+      // A diffused inset behind the brushed face catches light across the front bend.
+      const glowSize = 96;
+      const pixels = new Uint8Array(glowSize * glowSize * 4);
+      for (let y = 0; y < glowSize; y++) {
+        for (let x = 0; x < glowSize; x++) {
+          const distance = Math.hypot((x - 48) / 51, (y - 29) / 71);
+          const light = Math.max(0, 1 - distance) ** .8;
+          const offset = (y * glowSize + x) * 4;
+          pixels.set([44 * light, 84 * light, 255 * light, 255], offset);
+        }
+      }
+      const diffuser = new THREE.DataTexture(pixels, glowSize, glowSize);
+      diffuser.magFilter = THREE.LinearFilter;
+      diffuser.minFilter = THREE.LinearFilter;
+      diffuser.needsUpdate = true;
+      lacquer.color.setHex(0x626575);
+      lacquer.emissive.setHex(0xffffff);
+      lacquer.emissiveIntensity = 1.65;
+      lacquer.emissiveMap = diffuser;
+      const panelGeometry = new RoundedBoxGeometry(1, 1, 1, 2, .012);
       panelGeometry.translate(0, .5, 0);
       const sculpture = new THREE.Group();
-      sculpture.rotation.z = -.034;
       scene.add(sculpture);
-      const turns = Math.PI * 3.25;
-      const radius = 2.78;
-      const pitch = 5.15;
-      const length = turns * radius;
-      const angleAt = (t: number) => 2.35 - t * turns;
-      const widths = [.82, .48, .69, 1.08, .55, .91, .65];
-      const panels: { transform: InstanceType<typeof THREE.Object3D>; t: number; height: number; material: InstanceType<typeof THREE.Material> }[] = [];
-      for (let edge = 0, i = 0; edge < length; i++) {
-        const width = Math.min(widths[i % widths.length], length - edge);
-        const t = (edge + width / 2) / length;
-        const angle = angleAt(t);
-        const transform = new THREE.Object3D();
-        transform.position.set(radius * Math.cos(angle), (t - .5) * pitch, radius * Math.sin(angle));
-        transform.rotation.y = Math.PI / 2 - angle;
-        transform.scale.set(width * .965, 1, .45 + .12 * Math.cos(i * 1.7));
-        panels.push({
-          transform, t, height: .9 + .38 * Math.sin(i * 1.31) + .17 * Math.cos(i * .71),
-          material: i % 13 === 6 ? lacquer : i % 9 === 3 ? graphite : i % 3 === 0 ? chrome : satin,
-        });
-        edge += width;
+      const turns = Math.PI * 3;
+      const radius = 3.15;
+      const pitch = 4.32;
+      const base = -3.66;
+      const angleAt = (t: number) => Math.PI - t * turns;
+      const widths = [.48, .32, .55, .8, .34, .64, .47, .37, .95];
+      const panels: {
+        transform: InstanceType<typeof THREE.Object3D>;
+        t: number;
+        height: number;
+        slope: number;
+        material: InstanceType<typeof THREE.Material>;
+      }[] = [];
+      // Stagger the seams and heights across three concentric tracks.
+      for (let row = 0; row < 3; row++) {
+        const trackRadius = radius - row * .285;
+        const length = turns * trackRadius;
+        for (let edge = 0, i = row * 3; edge < length; i++) {
+          const width = Math.min(widths[i % widths.length], length - edge);
+          const t = (edge + width / 2) / length;
+          const angle = angleAt(t);
+          const transform = new THREE.Object3D();
+          transform.position.set(trackRadius * Math.cos(angle), base + t * pitch, trackRadius * Math.sin(angle));
+          transform.rotation.y = Math.PI / 2 - angle;
+          transform.scale.set(width * .973, 1, .28);
+          const rise = THREE.MathUtils.smoothstep(t, .57, .9);
+          const variation = .22 * Math.sin(i * 1.7) + .13 * Math.cos(i * 3.1);
+          const height = (.59 + .25 * (1 - THREE.MathUtils.smoothstep(t, .2, .4)) + 1.02 * rise + variation) * (1 + row * .18);
+          const lit = t > .73 && t < .94 && i % 5 < 2;
+          const metal = i % 5 === 3 ? graphite : i % 3 === 0 ? chrome : satin;
+          panels.push({ transform, t, height, slope: pitch / length, material: lit ? lacquer : metal });
+          edge += width;
+        }
       }
+      panels.sort((a, b) => a.t - b.t);
       // Batch the panels by finish, so the moving ribbon costs four draw calls.
       const batches = [chrome, satin, graphite, lacquer].map(material => {
         const members = panels.filter(panel => panel.material === material);
@@ -110,27 +142,6 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
         sculpture.add(mesh);
         return { members, mesh };
       });
-      // A continuous folded metal rail makes the panels read as one spiral.
-      const railPoints: number[] = [];
-      const railIndices: number[] = [];
-      const segments = 310;
-      for (let i = 0; i <= segments; i++) {
-        const t = i / segments;
-        const theta = angleAt(t);
-        for (const [r, y] of [[radius - .25, -.06], [radius + .25, -.06], [radius + .25, 0], [radius - .25, 0]]) {
-          railPoints.push(Math.cos(theta) * r, (t - .5) * pitch + y, Math.sin(theta) * r);
-        }
-        if (i < segments) for (let j = 0; j < 4; j++) {
-          const a = i * 4 + j, b = i * 4 + (j + 1) % 4;
-          railIndices.push(a, a + 4, b, b, a + 4, b + 4);
-        }
-      }
-      const railGeometry = new THREE.BufferGeometry();
-      railGeometry.setAttribute("position", new THREE.Float32BufferAttribute(railPoints, 3));
-      railGeometry.setIndex(railIndices); railGeometry.computeVertexNormals();
-      const rail = new THREE.Mesh(railGeometry, chrome);
-      sculpture.add(rail);
-
       let frame = 0;
       let last = 0;
       let elapsed = 0;
@@ -138,22 +149,22 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
       let lost = false;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
       function render() {
-        // A single moving front traces the rail, then raises each plate from its seat.
+        // Raise the plates in sequence from the bottom bend to the foreground.
         const time = reduced.matches ? 5 : elapsed;
-        const front = time / 3.25;
-        railGeometry.setDrawRange(0, Math.min(segments, Math.ceil(front * segments)) * 24);
-        sculpture.rotation.y = variant * .055 + time * .057;
+        const front = .15 + time / 3.4;
+
+        sculpture.rotation.y = .022 * Math.sin(time * .4);
         for (const { members, mesh } of batches) {
           let shown = 0;
           for (const panel of members) {
             if (panel.t > front) break;
-            const lift = THREE.MathUtils.smootherstep(front - panel.t, 0, .24);
+            const lift = THREE.MathUtils.smootherstep(front - panel.t, 0, .18);
             const drift = .96 + .04 * Math.sin(11 * panel.t - time * .65);
             const transform = panel.transform;
             transform.scale.y = Math.max(.001, panel.height * lift * drift);
             transform.updateMatrix();
             // Keep both bottom corners seated on the inclined rail.
-            transform.matrix.elements[1] = transform.scale.x * pitch / length;
+            transform.matrix.elements[1] = transform.scale.x * panel.slope;
             mesh.setMatrixAt(shown++, transform.matrix);
           }
           mesh.count = shown;
@@ -179,13 +190,11 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
         const rect = canvas!.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         renderer.setSize(rect.width, rect.height, false);
-        camera.aspect = rect.width / rect.height;
-        // Fit the nearest face as well as the centreline in a narrow viewport.
-        const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
-        const horizontalFov = Math.atan(Math.tan(halfFov) * camera.aspect);
-        const distance = Math.max(10.65, (radius + .38) / Math.sin(horizontalFov));
-        camera.position.set(0, 1.6, distance);
-        camera.lookAt(0, .32, 0);
+        // Frame a close section of the helix. Its ends continue beyond the hero.
+        camera.fov = 21.5;
+        camera.aspect = THREE.MathUtils.clamp(rect.width / rect.height, 1.04, 1.10);
+        camera.position.set(-.51, -.52, 16);
+        camera.lookAt(-.51, .16, 0);
         camera.updateProjectionMatrix(); render();
       }
       const onVisibility = () => document.hidden ? stop() : start();
@@ -201,10 +210,10 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
         canvas!.removeEventListener("webglcontextlost", onLost);
         canvas!.removeEventListener("webglcontextrestored", onRestored);
         reduced.removeEventListener("change", onMotion);
-        panelGeometry.dispose(); railGeometry.dispose();
+        panelGeometry.dispose();
         batches.forEach(({ mesh }) => mesh.dispose());
         [chrome, satin, graphite, lacquer].forEach(material => material.dispose());
-        brushed.dispose(); environment.dispose(); renderer.dispose();
+        diffuser.dispose(); brushed.dispose(); environment.dispose(); renderer.dispose();
       };
       // Prepare every finish before starting the reveal clock on a cold page load.
       await renderer.compileAsync(scene, camera);
