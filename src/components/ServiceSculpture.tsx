@@ -164,7 +164,7 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
       function tick(time: number) {
         frame = 0;
         if (!visible || document.hidden || lost) return;
-        if (last && !pausedRef.current && !reduced.matches) elapsed += (time - last) / 1000;
+        if (last && !pausedRef.current && !reduced.matches) elapsed += Math.min((time - last) / 1000, .1);
         last = time;
         render();
         if (!pausedRef.current && !reduced.matches) frame = requestAnimationFrame(tick);
@@ -194,13 +194,6 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
       const onRestored = () => { lost = false; resize(); setReady(true); setFallback(false); start(); };
       const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); else stop(); });
       const sizing = new ResizeObserver(resize);
-      observer.observe(canvas!); sizing.observe(canvas!);
-      document.addEventListener("visibilitychange", onVisibility);
-      canvas!.addEventListener("sculpture-motion", onMotion);
-      canvas!.addEventListener("webglcontextlost", onLost);
-      canvas!.addEventListener("webglcontextrestored", onRestored);
-      reduced.addEventListener("change", onMotion);
-      resize(); start(); setReady(true);
       dispose = () => {
         stop(); observer.disconnect(); sizing.disconnect();
         document.removeEventListener("visibilitychange", onVisibility);
@@ -213,6 +206,16 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
         [chrome, satin, graphite, lacquer].forEach(material => material.dispose());
         brushed.dispose(); environment.dispose(); renderer.dispose();
       };
+      // Prepare every finish before starting the reveal clock on a cold page load.
+      await renderer.compileAsync(scene, camera);
+      if (cancelled) return;
+      observer.observe(canvas!); sizing.observe(canvas!);
+      document.addEventListener("visibilitychange", onVisibility);
+      canvas!.addEventListener("sculpture-motion", onMotion);
+      canvas!.addEventListener("webglcontextlost", onLost);
+      canvas!.addEventListener("webglcontextrestored", onRestored);
+      reduced.addEventListener("change", onMotion);
+      resize(); start(); setReady(true);
     };
     initialize().catch(() => { if (!cancelled) { setReady(false); setFallback(true); } });
     return () => { cancelled = true; dispose(); };
