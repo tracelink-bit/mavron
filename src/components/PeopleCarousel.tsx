@@ -5,10 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 const portraits = [
-  { slug: "hvac-r", title: "HVAC-R", line: "Performance in every space.", image: "/images/people/hvac-r-portrait.webp", video: "/videos/people/hvac-r.mp4", alt: "Illustrative portrait of an HVAC-R worker beside rooftop equipment" },
-  { slug: "plumbing", title: "Plumbing", line: "Built at every connection.", image: "/images/people/plumbing-portrait.webp", video: "/videos/people/plumbing.mp4", alt: "Illustrative portrait of a plumbing professional in front of mechanical pipework" },
-  { slug: "warranty-aftercare", title: "Warranty & Aftercare", line: "Care that carries on.", image: "/images/people/aftercare-portrait.webp", video: "/videos/people/aftercare.mp4", alt: "Illustrative portrait of an aftercare professional in a mechanical service area" },
-  { slug: "trade-partners", title: "Trade Partners", line: "Every trade working together.", image: "/images/people/trade-partners.webp", video: "/videos/people/trade-partners.mp4", alt: "Illustrative portrait of a construction coordination lead on site" },
+  { slug: "hvac-r", title: "HVAC-R", slogan: "Comfort you can feel. Precision you can trust.", line: "Heating, cooling and refrigeration built around the people who use them.", image: "/images/people/hvac-r-portrait.webp", video: "/videos/people/hvac-r.mp4", alt: "Illustrative portrait of an HVAC-R worker beside rooftop equipment" },
+  { slug: "plumbing", title: "Plumbing", slogan: "Every connection counts. Every detail matters.", line: "Water, gas and drainage systems planned carefully and installed with care.", image: "/images/people/plumbing-portrait.webp", video: "/videos/people/plumbing.mp4", alt: "Illustrative portrait of a plumbing professional in front of mechanical pipework" },
+  { slug: "warranty-aftercare", title: "Warranty & Aftercare", slogan: "Handover is a milestone. Our care goes on.", line: "Practical support and responsive service to keep your building working.", image: "/images/people/aftercare-portrait.webp", video: "/videos/people/aftercare.mp4", alt: "Illustrative portrait of an aftercare professional in a mechanical service area" },
+  { slug: "trade-partners", title: "Trade Partners", slogan: "Different trades. One shared standard.", line: "Coordinated crews, clear communication and a shared commitment to the work.", image: "/images/people/trade-partners.webp", video: "/videos/people/trade-partners.mp4", alt: "Illustrative portrait of a construction coordination lead on site" },
 ] as const;
 
 const loopStart = portraits.length;
@@ -145,7 +145,7 @@ export function PeopleCarousel() {
                 <source src={portrait.video} type="video/mp4" />
               </video>
               <span className="portrait-card-shade" aria-hidden="true" />
-              <span className="portrait-card-copy"><span className="portrait-card-number">0{position % portraits.length + 1} / {String(portraits.length).padStart(2, "0")}</span><strong>{portrait.title}</strong><span>{portrait.line}</span></span>
+              <span className="portrait-card-copy"><span className="portrait-card-service">{portrait.title}</span><strong>{portrait.slogan}</strong><span>{portrait.line}</span></span>
             </>;
             return duplicate ? <div key={`copy-${position}-${portrait.slug}`} className={`portrait-card ${active ? "is-active" : ""}`} aria-hidden="true">{content}</div> : <Link key={portrait.slug} href={`/services/${portrait.slug}`} className={`portrait-card ${active ? "is-active" : ""}`} aria-label={`Explore ${portrait.title} services`}>{content}</Link>;
           })}
