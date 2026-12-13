@@ -399,8 +399,11 @@
 .portrait-card-video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;pointer-events:none;transition:opacity .45s ease;}
 .portrait-card-video.is-ready {opacity:1;}
 .portrait-card:hover img {transform:scale(1.03);}
-.portrait-card-shade {position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.12) 40%,rgba(0,0,0,.82) 76%,rgba(0,0,0,.92));pointer-events:none;}
-.portrait-card-copy {position:absolute;left:6%;right:6%;bottom:6%;display:flex;flex-direction:column;gap:12px;color:#F5F7FA;}
+.portrait-card-shade {position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.12) 40%,rgba(0,0,0,.82) 76%,rgba(0,0,0,.92));pointer-events:none;opacity:0;transition:opacity .35s ease;}
+.portrait-card-copy {position:absolute;left:6%;right:6%;bottom:6%;display:flex;flex-direction:column;gap:12px;color:#F5F7FA;opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .45s ease;pointer-events:none;}
+.portrait-card.is-active .portrait-card-shade,.portrait-card.is-active .portrait-card-copy,.portrait-card:focus-visible .portrait-card-shade,.portrait-card:focus-visible .portrait-card-copy {opacity:1;transform:none;}
+@media (hover:hover) {.portrait-card:hover .portrait-card-shade,.portrait-card:hover .portrait-card-copy {opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce) {.portrait-card-copy,.portrait-card-shade {transition:none;}}
 .portrait-card-service {font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.5;}
 .portrait-card-copy strong {font-size:clamp(26px,2.25vw,43px);font-weight:500;letter-spacing:-.045em;line-height:1.08;text-wrap:balance;}
 .portrait-card-copy>span:last-child {font-size:clamp(12px,.95vw,16px);line-height:1.45;letter-spacing:-.01em;text-wrap:pretty;}
