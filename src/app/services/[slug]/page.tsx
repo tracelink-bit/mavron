@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ServiceHero } from "@/components/ServiceHero";
 import { JsonLd } from "@/components/JsonLd";
 import {
   Breadcrumbs,
   ButtonLink,
   CTABand,
   Kicker,
-  PageHero,
   Section,
   SectionHead,
 } from "@/components/ui";
@@ -97,10 +97,10 @@ export default async function ServicePage({
         )}
       />
 
-      <PageHero kicker={service.navLabel} title={service.heroLine} lead={service.summary} />
+      <ServiceHero kicker={service.navLabel} title={service.heroLine} lead={service.summary} href="#service-scope" variant={serviceSlugs.indexOf(service.slug) + 1} />
       <Breadcrumbs items={crumbs} />
 
-      <Section className="!py-10 md:!py-14">
+      <Section id="service-scope" className="!py-10 md:!py-14">
         <figure>
           <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-ink-800 md:aspect-[2.15]">
             <Image src={service.image} alt={service.imageAlt} fill priority sizes="(max-width: 767px) 100vw, 85vw" className="object-cover" />

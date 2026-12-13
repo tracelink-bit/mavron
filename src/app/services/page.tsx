@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { ServiceHero } from "@/components/ServiceHero";
 import { ServicesMotion } from "@/components/ServicesMotion";
 import { services } from "@/content/services";
 import { breadcrumbSchema, graph, pageMeta } from "@/lib/seo";
@@ -43,27 +44,7 @@ export default function ServicesPage() {
       <div id="mav-services" className={styles.page}>
         <ServicesMotion />
 
-        <section className={styles.hero} aria-labelledby="services-title">
-          <div className={styles.heroRing} aria-hidden="true" />
-          <div className={styles.heroInner}>
-            <div className={styles.heroTitleBlock}>
-              <p className={styles.heroKicker}>Mavron capabilities</p>
-              <h1 id="services-title" className={styles.heroTitle}>
-                Built together.<br />
-                <span>Built to last.</span>
-              </h1>
-            </div>
-            <div className={styles.heroAside}>
-              <p>Four mechanical capabilities. One accountable team. Explore how every scope connects from installation to maintenance.</p>
-              <a href="#hvac-r" className={styles.textLink}>
-                View capabilities <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Capabilities</span>
-          </nav>
-        </section>
+        <ServiceHero kicker="Mavron capabilities" title="Built together.|Built to last." lead="Four mechanical capabilities. One accountable team. Explore how every scope connects from installation to maintenance." href="#hvac-r" />
 
         <section className={styles.catalog} aria-label="Mechanical capabilities">
           <aside className={styles.catalogIntro}>
