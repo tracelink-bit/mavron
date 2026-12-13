@@ -42,6 +42,18 @@ const fieldPhotos = [
   { src: "/images/home-field/commissioning-gauges.webp", alt: "Illustrative view of a technician checking HVAC commissioning gauges", label: "Testing and balancing", videoSrc: "/videos/home-field/testing-balancing.mp4" },
 ];
 
+const capabilityPhotos: Record<string, { file: string; alt: string }[]> = {
+  "hvac-r": [
+    { file: "rooftop", alt: "Illustrative rooftop heat pumps and air-handling equipment with mountains in the distance" },
+    { file: "ductwork", alt: "Illustrative view of exposed ventilation ducts in a sunlit university atrium" },
+  ],
+  plumbing: [{ file: "plumbing", alt: "Illustrative commercial plumbing installation with copper pipes, valves and a hot water cylinder" }],
+  "warranty-aftercare": [{ file: "maintenance", alt: "Illustrative service technician inspecting an air-handling unit" }],
+  "trade-partners": [
+    { file: "coordination", alt: "Illustrative mechanical coordinator and sheet metal foreman reviewing plans on site" },
+    { file: "fabrication", alt: "Illustrative sheet metal fabricator assembling a galvanized duct elbow" },
+  ],
+};
 export default function HomePage() {
   return <HomeMotion>
     <JsonLd data={graph(faqSchema([{q:"What does Mavron do?",a:"Mavron delivers HVAC-R, plumbing, trade partner coordination and lifetime aftercare across British Columbia."}]))}/>
@@ -95,8 +107,38 @@ export default function HomePage() {
       <div className="section-label" data-reveal><span>02 / Our capabilities</span><span>Connected by design.</span></div>
       <h2 className="statement"><Words>Every system. Every connection. One accountable team.</Words></h2>
       <div className="service-columns">
-        {[services.slice(0,2),services.slice(2,4)].map((column,c)=><div className="service-column" key={c}>{column.map((s,i)=><Link href={`/services/${s.slug}`} className="service-row" key={s.slug} data-reveal><div className="service-row-title"><span className="circle-number">0{c*2+i+1}</span><h3>{s.navLabel}</h3><Arrow/></div><div className="service-row-description"><span>Expertise</span><p>{s.summary}</p></div></Link>)}</div>)}
+        {[services.slice(0, 2), services.slice(2, 4)].map((column, columnIndex) => (
+          <div className="service-column" key={columnIndex}>
+            {column.map((service, index) => {
+              const photos = capabilityPhotos[service.slug];
+              const paired = photos.length > 1;
+              return (
+                <Link href={`/services/${service.slug}`} className="service-row" key={service.slug} data-reveal>
+                  <div className={`service-row-photos ${paired ? "service-row-photos-pair" : ""}`}>
+                    {photos.map(photo => (
+                      <div className="service-row-photo" key={photo.file}>
+                        <Image
+                          src={`/images/capabilities/${photo.file}.webp`}
+                          alt={photo.alt}
+                          fill
+                          sizes={paired ? "(max-width: 767px) 46vw, 23vw" : "(max-width: 767px) 92vw, 46vw"}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="service-row-title">
+                    <span className="circle-number">0{columnIndex * 2 + index + 1}</span>
+                    <h3>{service.navLabel}</h3>
+                    <Arrow />
+                  </div>
+                  <div className="service-row-description"><span>Expertise</span><p>{service.summary}</p></div>
+                </Link>
+              );
+            })}
+          </div>
+        ))}
       </div>
+      <p className="capability-photo-note">Illustrative images generated for these service areas.</p>
       <div className="capabilities-note" data-reveal><p>From climate control and plumbing to ongoing building care. The details work together. So do we.</p><Link href="/services" className="square-arrow" aria-label="Explore all services"><Arrow/></Link></div>
     </section>
 

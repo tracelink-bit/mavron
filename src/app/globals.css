@@ -359,7 +359,13 @@
 .mav-capabilities {position:relative;padding-top:95px;padding-bottom:100px;min-height:1400px;}
 .statement {max-width:83%;font-size:clamp(50px,6.6vw,150px);line-height:1.08;margin-top:72px;}
 .scroll-word {display:inline-block;white-space:pre;will-change:opacity,transform;}
-.service-columns {display:grid;grid-template-columns:1fr 1fr;gap:29%;margin-top:155px;}
+.service-columns {display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-top:72px;}
+.service-row-photos {display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:25px;}
+.service-row-photos-pair {grid-template-columns:1fr 1fr;}
+.service-row-photo {position:relative;aspect-ratio:16/9;overflow:hidden;background:#242830;}
+.service-row-photos-pair .service-row-photo {aspect-ratio:4/4.5;}
+.service-row-photo img {object-fit:cover;}
+.capability-photo-note {color:#C0C0C0;font-size:11px;line-height:1.5;margin:0 0 28px;}
 .service-row {display:block;padding:0 0 46px;margin-bottom:12px;}
 .service-row-title {display:flex;align-items:center;gap:21px;border-bottom:1px solid #242830;padding-bottom:19px;}
 .circle-number {display:flex;align-items:center;justify-content:center;border:1px solid #242830;border-radius:50%;width:43px;height:43px;flex-shrink:0;font-size:12px;letter-spacing:0;}
@@ -473,7 +479,7 @@
 .motion-enabled [data-reveal].is-visible {animation:rise .7s cubic-bezier(.18,.7,.2,1) both;}
 .motion-paused .scroll-word {transform:none!important;}
 @media(min-width:1900px) {.hero-intro{width:470px}.hero-promise{font-size:22px}.muted{font-size:17px}.hero-intro .muted{max-width:460px}.split-link{font-size:15px}.service-row h3{font-size:30px}.service-row-description{font-size:17px;grid-template-columns:90px 1fr}.circle-number{width:60px;height:60px}.service-row{padding-bottom:60px}.service-row-description>span{font-size:13px}.capabilities-note{font-size:17px}.mav-capabilities{min-height:1600px}.section-label{font-size:14px}.story-bottom{max-width:490px}.story-bottom p{font-size:29px}}
-@media(max-width:1150px) {.home-header .header-location{display:none}.home-desktop-nav{margin-left:3vw;gap:15px}.home-desktop-nav a{font-size:11px;padding:8px 9px}.hero-title{font-size:5.7vw;left:3.5vw;right:3.5vw}.hero-intro{max-width:40vw}.mav-capabilities{min-height:1350px}.service-columns{gap:20%}.capabilities-note{width:40%}.footer-top{grid-template-columns:1fr 1fr 170px}}
+@media(max-width:1150px) {.home-header .header-location{display:none}.home-desktop-nav{margin-left:3vw;gap:15px}.home-desktop-nav a{font-size:11px;padding:8px 9px}.hero-title{font-size:5.7vw;left:3.5vw;right:3.5vw}.hero-intro{max-width:40vw}.mav-capabilities{min-height:1350px}.service-columns{gap:4%}.capabilities-note{width:40%}.footer-top{grid-template-columns:1fr 1fr 170px}}
 @media(max-width:767px), (max-width:1023px) and (max-aspect-ratio:2/3) {
  .home-header{padding:21px 22px;justify-content:space-between}.home-desktop-nav{display:none}.home-menu-toggle{display:block;background:none;border:1px solid #242830;border-radius:3px;padding:9px 12px;font-size:12px}.home-mobile-nav{position:fixed;inset:78px 0 0;background:#071426;display:flex;flex-direction:column;padding:35px 24px;overflow:auto}.home-mobile-nav a{font-size:34px;letter-spacing:-.04em;border-bottom:1px solid #242830;padding:20px 0;display:flex;justify-content:space-between}.home-mobile-nav a span{font-size:24px;color:#1A2FFB}
  .mav-hero-video{height:max(100svh,920px)}.mav-hero-video video{object-position:center}.mav-hero{height:920px;min-height:100svh;padding-inline:22px}.hero-location{top:112px;left:22px;font-size:8px;letter-spacing:.08em}.hero-title{top:175px;left:22px;right:22px;display:block;font-size:clamp(46px,11.4vw,84px);line-height:1.03}.hero-title>span{display:block}.hero-title-right{text-align:right;margin-top:5px}.hero-outline{top:159px;height:154px;left:13px;right:13px;border-radius:32px}.mav-sculpture{width:100vw;height:410px;left:0;top:300px}.hero-bottom{left:22px;right:22px;bottom:42px}.hero-intro{width:100%;max-width:100%}.hero-promise{font-size:17px}.hero-intro .muted{max-width:290px;font-size:13px;margin:13px 0 18px}.hero-intro .split-link{width:100%}.scroll-down{position:absolute;right:0;bottom:160px;font-size:10px;gap:12px}.scroll-down>span:first-child{display:none}.hero-index{display:none}.split-link>span{padding-block:13px}
