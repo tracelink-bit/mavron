@@ -3,140 +3,169 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./ServiceHero.module.css";
 
-type Point = [number, number, number];
-
-/** An original chrome ribbon, rendered locally without a video or 3D download. */
+/** Bevelled metal and glass panels in a lit studio, animated on the GPU. */
 export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const phaseRef = useRef(variant * .48);
+  const pausedRef = useRef(false);
   const [paused, setPaused] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d", { alpha: true });
-    if (!canvas || !context) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let width = 1;
-    let height = 1;
-    let visible = true;
-    let angle = phaseRef.current;
-    let last = 0;
-    let pointer = 0;
-    let scroll = 0;
-    const faces = [[0, 1, 2, 3], [4, 7, 6, 5], [0, 4, 5, 1], [3, 2, 6, 7], [1, 5, 6, 2], [0, 3, 7, 4]];
+    if (!canvas) return;
+    let cancelled = false;
+    let dispose = () => {};
+    const initialize = async () => {
+      const [THREE, { RoomEnvironment }, { RoundedBoxGeometry }] = await Promise.all([
+        import("three"),
+        import("three/addons/environments/RoomEnvironment.js"),
+        import("three/addons/geometries/RoundedBoxGeometry.js"),
+      ]);
+      if (cancelled) return;
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setClearColor(0xf5f7fa, 0);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = .95;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, 1, .1, 80);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const studio = new RoomEnvironment();
+      const environment = pmrem.fromScene(studio, .04);
+      scene.environment = environment.texture;
+      scene.environmentIntensity = 1;
+      studio.dispose();
+      pmrem.dispose();
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x64748b, .7));
+      const key = new THREE.DirectionalLight(0xffffff, 2);
+      key.position.set(-3, 6, 7); scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffffff, 1.5);
+      rim.position.set(5, 2, -4); scene.add(rim);
 
-    function draw() {
-      if (!context) return;
-      context.clearRect(0, 0, width, height);
-      const scale = Math.min(width / 610, height / 680);
-      const rotation = angle + pointer * .09 + scroll * .3;
-      const project = ([x, y, z]: Point): Point => {
-        const rx = x * Math.cos(rotation) + z * Math.sin(rotation);
-        const rz = -x * Math.sin(rotation) + z * Math.cos(rotation);
-        const ry = y * .94 - rz * .34;
-        const depth = y * .34 + rz * .94;
-        const perspective = 1400 / (1400 + depth);
-        return [width * .52 + rx * scale * perspective, height * .5 + ry * scale * perspective, depth];
-      };
-      const polygons: { points: Point[]; depth: number; face: number; blue: boolean; light: number }[] = [];
-      // Upright metal fins follow a rising helix, with separate glass-blue fins.
-      for (let i = 0; i < 108; i++) {
-        const t = i / 107;
-        const theta = t * Math.PI * 4.1;
-        const radius = 219 + Math.sin(t * Math.PI) * 13;
-        const cy = 333 - t * 666;
-        const panelHeight = 80 + 50 * (.5 + .5 * Math.sin(theta * 1.6 + variant));
-        const points: Point[] = [];
-        for (const [a, y, r] of [
-          [-.052, -1, -5], [.052, -1, -5], [.052, 1, -5], [-.052, 1, -5],
-          [-.052, -1, 5], [.052, -1, 5], [.052, 1, 5], [-.052, 1, 5],
-        ]) points.push(project([Math.cos(theta + a) * (radius + r), cy + y * panelHeight / 2, Math.sin(theta + a) * (radius + r)]));
-        for (let f = 0; f < faces.length; f++) {
-          const polygon = faces[f].map(index => points[index]);
-          const [a, b, c] = polygon;
-          if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) >= 0) continue;
-          polygons.push({ points: polygon, depth: polygon.reduce((sum, p) => sum + p[2], 0) / 4, face: f, blue: i % 18 >= 13, light: .5 + .5 * Math.cos(theta - rotation - .7) });
+      const chrome = new THREE.MeshStandardMaterial({ color: 0x9ca1aa, metalness: 1, roughness: .25, envMapIntensity: 1.2 });
+      const satin = new THREE.MeshStandardMaterial({ color: 0xc0c0c0, metalness: .95, roughness: .3, envMapIntensity: 1.1 });
+      const graphite = new THREE.MeshStandardMaterial({ color: 0x242830, metalness: .85, roughness: .27 });
+      const glass = new THREE.MeshPhysicalMaterial({ color: 0x1a2ffb, metalness: .15, roughness: .18, transmission: .04, thickness: .2, ior: 1.45, clearcoat: 1, clearcoatRoughness: .1, emissive: 0x1a2ffb, emissiveIntensity: .06 });
+      const panelGeometry = new RoundedBoxGeometry(.26, 1, .075, 2, .012);
+      panelGeometry.translate(0, .5, 0);
+      const sculpture = new THREE.Group();
+      sculpture.rotation.set(.04, -.5 + variant * .12, -.1);
+      scene.add(sculpture);
+      const panels: { mesh: InstanceType<typeof THREE.Mesh>; height: number; phase: number }[] = [];
+      const count = 90;
+      const turns = Math.PI * 4.1;
+      const radius = 2.05;
+      const pitch = 5.15;
+      for (let i = 0; i < count; i++) {
+        const t = i / (count - 1);
+        const theta = t * turns;
+        const blue = i % 22 >= 18 && i % 22 <= 20;
+        const mesh = new THREE.Mesh(panelGeometry, blue ? glass : i % 11 === 0 ? graphite : i % 3 === 0 ? satin : chrome);
+        mesh.position.set(Math.cos(theta) * radius, (t - .5) * pitch, Math.sin(theta) * radius);
+        mesh.rotation.y = -theta - Math.PI / 2;
+        sculpture.add(mesh);
+        panels.push({ mesh, height: .7 + .7 * (.5 + .5 * Math.sin(i * .55)), phase: i * .16 });
+      }
+      // A continuous folded metal rail makes the panels read as one spiral.
+      const railPoints: number[] = [];
+      const railIndices: number[] = [];
+      const segments = 310;
+      for (let i = 0; i <= segments; i++) {
+        const t = i / segments;
+        const theta = t * turns;
+        for (const [r, y] of [[radius - .14, -.035], [radius + .14, -.035], [radius + .14, .035], [radius - .14, .035]]) {
+          railPoints.push(Math.cos(theta) * r, (t - .5) * pitch + y, Math.sin(theta) * r);
+        }
+        if (i < segments) for (let j = 0; j < 4; j++) {
+          const a = i * 4 + j, b = i * 4 + (j + 1) % 4;
+          railIndices.push(a, b, a + 4, b, b + 4, a + 4);
         }
       }
-      context.save();
-      context.translate(width * .53, height * .92);
-      context.scale(1, .14);
-      const shadow = context.createRadialGradient(0, 0, 0, 0, 0, 250 * scale);
-      shadow.addColorStop(0, "rgba(36,40,48,.17)");
-      shadow.addColorStop(1, "rgba(36,40,48,0)");
-      context.fillStyle = shadow;
-      context.fillRect(-300 * scale, -300 * scale, 600 * scale, 600 * scale);
-      context.restore();
-      polygons.sort((a, b) => b.depth - a.depth);
-      for (const polygon of polygons) {
-        const { points, blue, light, face } = polygon;
-        context.beginPath();
-        points.forEach((p, i) => i ? context.lineTo(p[0], p[1]) : context.moveTo(p[0], p[1]));
-        context.closePath();
-        const gradient = context.createLinearGradient(points[0][0], points[0][1], points[2][0] + .1, points[2][1]);
-        if (blue) {
-          gradient.addColorStop(0, "#1A2FFB");
-          gradient.addColorStop(.48, `rgba(26,47,251,${.35 + light * .5})`);
-          gradient.addColorStop(1, "#1A2FFB");
-        } else {
-          const base = Math.round(82 + light * 145 - (face > 1 ? 22 : 0));
-          gradient.addColorStop(0, `rgb(${base},${base + 3},${base + 8})`);
-          gradient.addColorStop(.28, `rgb(${Math.min(250, base + 38)},${Math.min(251, base + 40)},${Math.min(253, base + 43)})`);
-          gradient.addColorStop(.65, `rgb(${base},${base + 3},${base + 8})`);
-          gradient.addColorStop(1, `rgb(${Math.max(40, base - 38)},${Math.max(43, base - 34)},${Math.max(48, base - 27)})`);
-        }
-        context.fillStyle = gradient;
-        context.fill();
-        context.strokeStyle = blue ? "rgba(26,47,251,.6)" : "rgba(245,247,250,.35)";
-        context.lineWidth = .65;
-        context.stroke();
-      }
-    }
+      const railGeometry = new THREE.BufferGeometry();
+      railGeometry.setAttribute("position", new THREE.Float32BufferAttribute(railPoints, 3));
+      railGeometry.setIndex(railIndices); railGeometry.computeVertexNormals();
+      const rail = new THREE.Mesh(railGeometry, chrome); rail.material.side = THREE.DoubleSide;
+      sculpture.add(rail);
 
-    function tick(time: number) {
-      frame = 0;
-      if (!visible || document.hidden) return;
-      if (time - last >= 33) {
-        angle += Math.min(time - (last || time), 60) * .00009;
-        phaseRef.current = angle;
+      let frame = 0;
+      let last = 0;
+      let elapsed = 0;
+      let visible = true;
+      let lost = false;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      function render() {
+        // Time-based motion has no reset, pointer jumps, or loop seam.
+        sculpture.rotation.y = -.5 + variant * .12 + elapsed * .065;
+        for (const panel of panels) {
+          const wave = .5 + .5 * Math.sin(panel.phase - elapsed * .55);
+          const rise = wave * wave * (3 - 2 * wave);
+          panel.mesh.scale.y = panel.height * (.35 + .65 * rise);
+        }
+        renderer.render(scene, camera);
+      }
+      function tick(time: number) {
+        frame = 0;
+        if (!visible || document.hidden || lost) return;
+        if (last && !pausedRef.current && !reduced.matches) elapsed += Math.min((time - last) / 1000, .05);
         last = time;
-        draw();
+        render();
+        if (!pausedRef.current && !reduced.matches) frame = requestAnimationFrame(tick);
       }
-      if (!paused && !reduced.matches) frame = requestAnimationFrame(tick);
-    }
-    function start() {
-      if (!frame && visible && !document.hidden) {
-        last = 0;
-        draw();
-        if (!paused && !reduced.matches) frame = requestAnimationFrame(tick);
+      function start() {
+        if (cancelled || lost || !visible || document.hidden || frame) return;
+        last = 0; render();
+        if (!pausedRef.current && !reduced.matches) frame = requestAnimationFrame(tick);
       }
-    }
-    function stop() { cancelAnimationFrame(frame); frame = 0; }
-    const resize = new ResizeObserver(() => {
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width; height = rect.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw();
-    });
-    const intersection = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); else stop(); });
-    const onVisibility = () => document.hidden ? stop() : start();
-    const onPointer = (event: PointerEvent) => { if (!reduced.matches && !paused) pointer = event.clientX / window.innerWidth - .5; };
-    const onScroll = () => { if (!reduced.matches && !paused) scroll = Math.min(window.scrollY / height, 1); };
-    const onReduced = () => { stop(); start(); };
-    resize.observe(canvas); intersection.observe(canvas);
-    document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("pointermove", onPointer, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    reduced.addEventListener("change", onReduced);
-    start();
-    return () => { stop(); resize.disconnect(); intersection.disconnect(); document.removeEventListener("visibilitychange", onVisibility); window.removeEventListener("pointermove", onPointer); window.removeEventListener("scroll", onScroll); reduced.removeEventListener("change", onReduced); };
-  }, [paused, variant]);
+      function stop() { cancelAnimationFrame(frame); frame = 0; last = 0; }
+      function resize() {
+        const rect = canvas!.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        renderer.setSize(rect.width, rect.height, false);
+        camera.aspect = rect.width / rect.height;
+        // Fit the whole width, while the top and bottom flow out of the hero.
+        const distance = Math.max(11.4, 4.7 / (2 * Math.tan(THREE.MathUtils.degToRad(16)) * camera.aspect));
+        camera.position.set(0, 2.2, distance);
+        camera.lookAt(0, .3, 0);
+        camera.updateProjectionMatrix(); render();
+      }
+      const onVisibility = () => document.hidden ? stop() : start();
+      const onMotion = () => { stop(); start(); };
+      const onLost = (event: Event) => { event.preventDefault(); lost = true; stop(); setReady(false); };
+      const onRestored = () => { lost = false; resize(); setReady(true); start(); };
+      const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); else stop(); });
+      const sizing = new ResizeObserver(resize);
+      observer.observe(canvas!); sizing.observe(canvas!);
+      document.addEventListener("visibilitychange", onVisibility);
+      canvas!.addEventListener("sculpture-motion", onMotion);
+      canvas!.addEventListener("webglcontextlost", onLost);
+      canvas!.addEventListener("webglcontextrestored", onRestored);
+      reduced.addEventListener("change", onMotion);
+      resize(); start(); setReady(true);
+      dispose = () => {
+        stop(); observer.disconnect(); sizing.disconnect();
+        document.removeEventListener("visibilitychange", onVisibility);
+        canvas!.removeEventListener("sculpture-motion", onMotion);
+        canvas!.removeEventListener("webglcontextlost", onLost);
+        canvas!.removeEventListener("webglcontextrestored", onRestored);
+        reduced.removeEventListener("change", onMotion);
+        panelGeometry.dispose(); railGeometry.dispose();
+        [chrome, satin, graphite, glass].forEach(material => material.dispose());
+        environment.dispose(); renderer.dispose();
+      };
+    };
+    initialize().catch(() => { if (!cancelled) setReady(false); });
+    return () => { cancelled = true; dispose(); };
+  }, [variant]);
 
-  return <div className={styles.art}>
+  function toggleMotion() {
+    pausedRef.current = !pausedRef.current;
+    setPaused(pausedRef.current);
+    canvasRef.current?.dispatchEvent(new Event("sculpture-motion"));
+  }
+
+  return <div className={styles.art} data-sculpture-ready={ready}>
+    <svg className={styles.fallback} viewBox="0 0 600 800" aria-hidden="true"><defs><linearGradient id={`metal-${variant}`}><stop stopColor="#64748B"/><stop offset=".4" stopColor="#F5F7FA"/><stop offset=".65" stopColor="#C0C0C0"/><stop offset="1" stopColor="#242830"/></linearGradient></defs><path d="M510 -70C-90 100 80 270 470 320S480 550 140 590 80 770 500 870" fill="none" stroke={`url(#metal-${variant})`} strokeWidth="80"/></svg>
     <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
-    <button type="button" className={styles.motionButton} onClick={() => setPaused(value => !value)} aria-pressed={paused} aria-label={paused ? "Play sculpture animation" : "Pause sculpture animation"}>{paused ? "▶ Play motion" : "Ⅱ Pause motion"}</button>
+    {ready && <button type="button" className={styles.motionButton} onClick={toggleMotion} aria-pressed={paused} aria-label={paused ? "Play sculpture animation" : "Pause sculpture animation"}>{paused ? "▶ Play motion" : "Ⅱ Pause motion"}</button>}
   </div>;
 }
