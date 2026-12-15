@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./ServiceHero.module.css";
 
-/** Bevelled metal and glass panels in a lit studio, animated on the GPU. */
+/** Bevelled electric-blue panels in a lit studio, animated on the GPU. */
 export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pausedRef = useRef(false);
@@ -27,12 +27,12 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setClearColor(0xf5f7fa, 0);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = .95;
+      renderer.toneMappingExposure = .85;
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(47, 1, .1, 80);
       const pmrem = new THREE.PMREMGenerator(renderer);
       const studio = new RoomEnvironment();
-      // Dark studio flags interrupt the softbox reflections on the broad silver faces.
+      // Dark studio flags interrupt the softbox reflections on the blue panel faces.
       const flagGeometry = new THREE.BoxGeometry(1, 1, 1);
       const flagMaterial = new THREE.MeshBasicMaterial({ color: 0x191d22 });
       for (const [x, y, z, width, height, tilt] of [
@@ -46,19 +46,19 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
       }
       const environment = pmrem.fromScene(studio, .04);
       scene.environment = environment.texture;
-      scene.environmentIntensity = 1;
+      scene.environmentIntensity = .5;
       studio.dispose();
       pmrem.dispose();
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x64748b, .7));
-      const key = new THREE.DirectionalLight(0xffffff, 2);
+      scene.add(new THREE.HemisphereLight(0x1a2ffb, 0x071426, .7));
+      const key = new THREE.DirectionalLight(0x1a2ffb, 2);
       key.position.set(-3, 6, 7); scene.add(key);
-      const rim = new THREE.DirectionalLight(0xffffff, 1.5);
+      const rim = new THREE.DirectionalLight(0x1a2ffb, 1.5);
       rim.position.set(5, 2, -4); scene.add(rim);
 
-      const chrome = new THREE.MeshStandardMaterial({ color: 0xd0d2d5, metalness: .96, roughness: .21 });
-      const satin = new THREE.MeshPhysicalMaterial({ color: 0xc0c0c0, metalness: .88, roughness: .34, anisotropy: .48 });
-      const graphite = new THREE.MeshStandardMaterial({ color: 0x51565d, metalness: .9, roughness: .26 });
-      const lacquer = new THREE.MeshPhysicalMaterial({ color: 0x1a2ffb, metalness: .36, roughness: .22, clearcoat: 1, clearcoatRoughness: .13 });
+      const polishedBlue = new THREE.MeshStandardMaterial({ color: 0x1a2ffb, toneMapped: false, metalness: .88, roughness: .28 });
+      const brushedBlue = new THREE.MeshPhysicalMaterial({ color: 0x1a2ffb, toneMapped: false, metalness: .8, roughness: .38, anisotropy: .48 });
+      const deepBlue = new THREE.MeshStandardMaterial({ color: 0x1a2ffb, toneMapped: false, metalness: .95, roughness: .32, envMapIntensity: .55 });
+      const lacquer = new THREE.MeshPhysicalMaterial({ color: 0x1a2ffb, toneMapped: false, metalness: .94, roughness: .3, clearcoat: 0, clearcoatRoughness: .22 });
       // Fine rolling marks vary the gloss across the metal without a texture download.
       const grainSize = 128;
       const grain = new Uint8Array(grainSize * grainSize * 4);
@@ -73,8 +73,8 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
       brushed.minFilter = THREE.LinearMipmapLinearFilter;
       brushed.generateMipmaps = true;
       brushed.needsUpdate = true;
-      satin.roughnessMap = brushed;
-      chrome.roughnessMap = brushed;
+      brushedBlue.roughnessMap = brushed;
+      polishedBlue.roughnessMap = brushed;
       // A diffused inset behind the brushed face catches light across the front bend.
       const glowSize = 96;
       const pixels = new Uint8Array(glowSize * glowSize * 4);
@@ -90,9 +90,8 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
       diffuser.magFilter = THREE.LinearFilter;
       diffuser.minFilter = THREE.LinearFilter;
       diffuser.needsUpdate = true;
-      lacquer.color.setHex(0x626575);
-      lacquer.emissive.setHex(0xffffff);
-      lacquer.emissiveIntensity = 1.65;
+      lacquer.emissive.setHex(0x1a2ffb);
+      lacquer.emissiveIntensity = .3;
       lacquer.emissiveMap = diffuser;
       const panelGeometry = new RoundedBoxGeometry(1, 1, 1, 2, .012);
       panelGeometry.translate(0, .5, 0);
@@ -127,14 +126,14 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
           const variation = .22 * Math.sin(i * 1.7) + .13 * Math.cos(i * 3.1);
           const height = (.59 + .25 * (1 - THREE.MathUtils.smoothstep(t, .2, .4)) + 1.02 * rise + variation) * (1 + row * .18);
           const lit = t > .73 && t < .94 && i % 5 < 2;
-          const metal = i % 5 === 3 ? graphite : i % 3 === 0 ? chrome : satin;
+          const metal = i % 5 === 3 ? deepBlue : i % 3 === 0 ? polishedBlue : brushedBlue;
           panels.push({ transform, t, height, slope: pitch / length, material: lit ? lacquer : metal });
           edge += width;
         }
       }
       panels.sort((a, b) => a.t - b.t);
       // Batch the panels by finish, so the moving ribbon costs four draw calls.
-      const batches = [chrome, satin, graphite, lacquer].map(material => {
+      const batches = [polishedBlue, brushedBlue, deepBlue, lacquer].map(material => {
         const members = panels.filter(panel => panel.material === material);
         const mesh = new THREE.InstancedMesh(panelGeometry, material, members.length);
         mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -212,7 +211,7 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
         reduced.removeEventListener("change", onMotion);
         panelGeometry.dispose();
         batches.forEach(({ mesh }) => mesh.dispose());
-        [chrome, satin, graphite, lacquer].forEach(material => material.dispose());
+        [polishedBlue, brushedBlue, deepBlue, lacquer].forEach(material => material.dispose());
         diffuser.dispose(); brushed.dispose(); environment.dispose(); renderer.dispose();
       };
       // Prepare every finish before starting the reveal clock on a cold page load.
@@ -237,7 +236,7 @@ export function ServiceSculpture({ variant = 0 }: { variant?: number }) {
   }
 
   return <div className={styles.art} data-sculpture-ready={ready} data-fallback={fallback}>
-    <svg className={styles.fallback} viewBox="0 0 600 800" aria-hidden="true"><defs><linearGradient id={`metal-${variant}`}><stop stopColor="#64748B"/><stop offset=".4" stopColor="#F5F7FA"/><stop offset=".65" stopColor="#C0C0C0"/><stop offset="1" stopColor="#242830"/></linearGradient></defs><path d="M510 -70C-90 100 80 270 470 320S480 550 140 590 80 770 500 870" fill="none" stroke={`url(#metal-${variant})`} strokeWidth="80"/></svg>
+    <svg className={styles.fallback} viewBox="0 0 600 800" aria-hidden="true"><defs><linearGradient id={`metal-${variant}`}><stop stopColor="#071426"/><stop offset=".4" stopColor="#1A2FFB"/><stop offset=".65" stopColor="#1A2FFB"/><stop offset="1" stopColor="#071426"/></linearGradient></defs><path d="M510 -70C-90 100 80 270 470 320S480 550 140 590 80 770 500 870" fill="none" stroke={`url(#metal-${variant})`} strokeWidth="80"/></svg>
     <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
     {ready && <button type="button" className={styles.motionButton} onClick={toggleMotion} aria-pressed={paused} aria-label={paused ? "Play sculpture animation" : "Pause sculpture animation"}>{paused ? "▶ Play motion" : "Ⅱ Pause motion"}</button>}
   </div>;
