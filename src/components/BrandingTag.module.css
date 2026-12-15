@@ -1,0 +1,23 @@
+.tag {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 40;
+  width: 50px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(-2px 3px 5px rgb(7 20 38 / 18%));
+}
+
+.tag img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .tag {
+    width: 32px;
+  }
+}
