@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectGallery } from "@/components/ProjectGallery";
+import { ProjectTurbine } from "./ProjectTurbine";
 import { projects } from "@/content/projects";
 import { SITE_URL } from "@/lib/site";
 import { breadcrumbSchema, graph, pageMeta } from "@/lib/seo";
@@ -44,12 +45,12 @@ export default function ProjectsPage() {
 
       <div id="mav-projects" className={styles.page}>
         <section className={styles.hero} aria-labelledby="projects-title">
-          <div className={styles.heroRing} aria-hidden="true" />
+          <ProjectTurbine />
           <div className={styles.heroInner}>
             <div className={styles.heroTitleBlock}>
               <p className={styles.overline}>Mavron project concepts</p>
               <h1 id="projects-title" className={styles.heroTitle}>
-                Built for the<br /><span>complex.</span>
+                Built for the complex.
               </h1>
             </div>
             <div className={styles.heroAside}>

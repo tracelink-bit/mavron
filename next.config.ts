@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  async redirects() {
+    return [{ source: "/project", destination: "/projects", permanent: true }];
+  },
   images: {
     // The site artwork is already compressed WebP. Serve it as a static asset
     // so the first visitor does not wait for on-demand image conversion.

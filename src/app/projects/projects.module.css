@@ -15,101 +15,112 @@
 
 .hero {
   position: relative;
-  display: flex;
-  align-items: end;
-  min-height: min(780px, 82svh);
-  padding: 140px clamp(26px, 5vw, 90px) 94px;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 105px 36px 82px;
   overflow: hidden;
   isolation: isolate;
-  border-bottom: 1px solid #2428301a;
+  background: radial-gradient(ellipse at 50% 45%, #0b1930, #040912);
+  color: var(--paper);
+  text-align: center;
 }
 
-.heroRing, .heroRing::after {
+.turbine {
   position: absolute;
-  border: 1px solid #1A2FFB20;
-  border-radius: 50%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
   pointer-events: none;
 }
 
-.heroRing {
+.turbine[data-ready="false"] {
+  background: repeating-conic-gradient(from 10deg, #1A2FFB55, transparent 1deg 4deg);
+  mask-image: radial-gradient(ellipse, transparent 40%, black 44% 60%, transparent 64%);
+  transform: rotate(-20deg) scale(1.18);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: -1;
-  width: min(60vw, 780px);
-  aspect-ratio: 1;
-  right: -9vw;
-  top: -20vw;
+  background: radial-gradient(ellipse 40% 38% at center, #040912bf, transparent),
+              linear-gradient(transparent 82%, #040912c9);
+  pointer-events: none;
 }
 
-.heroRing::after { content: ""; inset: 24%; }
-
-.heroInner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 330px);
-  align-items: end;
-  gap: clamp(40px, 6vw, 110px);
-  width: 100%;
-  max-width: 1640px;
-  margin: 0 auto;
-}
-
+.heroInner { max-width: 100%; text-shadow: 0 2px 18px #040912; }
 .heroTitleBlock { animation: heroEnter 950ms cubic-bezier(.16, 1, .3, 1) both; }
-.heroAside { padding-bottom: 7px; animation: heroEnter 950ms 180ms cubic-bezier(.16, 1, .3, 1) both; }
+.heroAside { animation: heroEnter 950ms 180ms cubic-bezier(.16, 1, .3, 1) both; }
 
 .overline {
-  color: #1A2FFB;
+  color: var(--accent);
   font-size: clamp(11px, 1vw, 15px);
   font-weight: 750;
   letter-spacing: .22em;
   text-transform: uppercase;
 }
 
-.heroTitleBlock .overline { margin-bottom: clamp(32px, 5vw, 66px); }
-.heroTitle { font-size: clamp(66px, 8.8vw, 160px); letter-spacing: -.075em !important; line-height: .85; white-space: nowrap; }
-.heroTitle span { color: var(--accent); }
-.heroAside p { max-width: 340px; color: #64748B; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.7; }
+.heroTitleBlock .overline { color: var(--paper); font-size: clamp(10px, .8vw, 13px); margin-bottom: 18px; }
+.page .heroTitle {
+  font-size: clamp(44px, 5.2vw, 104px);
+  font-weight: 530;
+  letter-spacing: -.06em !important;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+.heroAside p {
+  max-width: 48ch;
+  margin: clamp(18px, 2vw, 30px) auto 0;
+  font-size: clamp(15px, 1.2vw, 21px);
+  line-height: 1.55;
+  text-wrap: balance;
+}
 
 .textLink {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
-  margin-top: 30px;
-  color: #242830;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  transition: color 250ms ease;
+  gap: 32px;
+  margin-top: clamp(24px, 2.6vw, 42px);
+  padding: 16px 23px;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: none;
+  transition: transform 250ms ease;
 }
+.textLink span { font-size: 19px; line-height: 1; }
+.textLink:hover { transform: translateY(-3px); }
 
-.textLink:hover { color: var(--accent); }
-.textLink span {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid #2428303d;
-  border-radius: 50%;
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: 0;
-  transition: transform 250ms ease, border-color 250ms ease;
+.motion {
+  position: absolute;
+  bottom: 18px;
+  right: clamp(58px, 4vw, 80px);
+  padding: 9px 14px;
+  border-radius: 24px;
+  border: 1px solid #f5f7fa55;
+  background: #07142699;
+  font-size: 11px;
+  cursor: pointer;
 }
-.textLink:hover span { transform: translateY(4px); border-color: var(--accent); }
+.motion:hover { border-color: var(--paper); }
 
 .breadcrumb {
   position: absolute;
-  bottom: 24px;
-  left: clamp(26px, 5vw, 90px);
+  bottom: 28px;
+  left: clamp(18px, 4vw, 80px);
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #64748B;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.breadcrumb a:hover { color: var(--accent); }
-
+.breadcrumb a:hover { text-decoration: underline; }
 .catalog { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 .catalogIntro {
   position: sticky;
@@ -195,7 +206,6 @@
 @keyframes heroEnter { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 1250px) {
-  .heroTitle { font-size: clamp(62px, 8.5vw, 120px); }
   .catalogIntro { padding-inline: clamp(35px, 5vw, 75px); }
   .introContent h2 { font-size: clamp(50px, 5.4vw, 76px); }
   .panelContent { padding-inline: clamp(36px, 5vw, 90px); }
@@ -206,10 +216,6 @@
 }
 
 @media (max-width: 999px) {
-  .hero { min-height: 72svh; padding-top: 140px; }
-  .heroInner { grid-template-columns: 1fr; gap: 40px; }
-  .heroTitle { font-size: clamp(60px, 10vw, 100px); }
-  .heroAside { max-width: 480px; }
   .catalog { display: block; }
   .catalogIntro { position: relative; height: auto; min-height: 0; padding: 96px clamp(26px, 6vw, 70px) 58px; border-right: 0; overflow: visible; }
   .introContent { margin: 0; }
@@ -220,11 +226,8 @@
 }
 
 @media (max-width: 600px) {
-  .hero { min-height: 650px; padding: 150px 23px 80px; }
-  .heroTitleBlock .overline { margin-bottom: 36px; }
-  .heroTitle { font-size: clamp(39px, 11vw, 68px); line-height: 1.02; letter-spacing: -.06em !important; white-space: normal; }
-  .heroAside p { font-size: 15px; }
-  .breadcrumb { left: 23px; bottom: 22px; }
+  .motion { right: 36px; }
+  .page .heroTitle { font-size: clamp(38px, 11.5vw, 58px); }
   .catalogIntro { padding: 85px 25px 42px; }
   .introContent h2 { font-size: clamp(39px, 10.5vw, 70px); }
   .introLead { font-size: 16px; }
@@ -245,5 +248,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .heroTitleBlock, .heroAside { animation: none; }
+  .motion { display: none; }
+  .textLink:hover { transform: none; }
   .page [data-project-reveal], .panelContent, .panelImage { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
