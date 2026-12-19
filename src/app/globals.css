@@ -110,6 +110,8 @@
 
 @layer base {
   :root {
+    --brand-strip-height: 34px;
+    --hero-viewport: calc(100svh - var(--brand-strip-height));
     --page-bg: var(--color-ink-950);
     --page-fg: var(--color-steel-100);
     color-scheme: dark;
@@ -120,6 +122,7 @@
   }
 
   html {
+    scroll-padding-top: var(--brand-strip-height);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
@@ -296,7 +299,32 @@
 .mav-home { --home-copper:#1A2FFB; --home-muted:#C0C0C0; --marquee-font:clamp(31px,3.25vw,64px); --marquee-height:calc(var(--marquee-font) + 28px); background:#071426; color:#F5F7FA; position:relative; isolation:isolate; overflow:clip; font-weight:350; }
 .mav-home h1,.mav-home h2,.mav-home h3 {font-family:var(--font-sans);font-weight:350;letter-spacing:-.055em;text-wrap:initial;}
 .home-pad {padding-inline:clamp(22px,2.4vw,64px);}
-.home-header {position:absolute;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:25px clamp(22px,2.4vw,64px);color:#F5F7FA;background:transparent;}
+.site-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--brand-strip-height);
+}
+/* The desktop homepage navigation scrolls away with the hero. */
+.site-masthead:has(.home-header) { position: relative; }
+.brand-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: var(--color-forge-500);
+  color: white;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 450;
+  line-height: 1.2;
+}
+.brand-strip strong { font-weight: 650; }
+.brand-strip span {
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 1px solid rgb(255 255 255 / 50%);
+}
+.home-header {position:absolute;inset:100% 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:25px clamp(22px,2.4vw,64px);color:#F5F7FA;background:transparent;}
 .home-header>a {flex-shrink:0;}
 .home-header .header-location {font-size:11px;color:#64748B;white-space:nowrap;}
 .home-desktop-nav {display:flex;justify-content:space-between;flex:1;margin-left:5vw;gap:22px;}
@@ -305,7 +333,7 @@
 .home-desktop-nav a:hover {background:#242830;border-color:#64748B;}
 .home-menu-toggle {display:none;}
 .mav-home a:focus-visible,.home-header a:focus-visible,.home-menu-toggle:focus-visible {outline:2px solid #1A2FFB;outline-offset:5px;}
-.mav-hero-video {position:absolute;z-index:0;inset:0 0 auto;height:calc(100svh - var(--marquee-height));overflow:hidden;pointer-events:none;background:#071426;}
+.mav-hero-video {position:absolute;z-index:0;inset:0 0 auto;height:calc(var(--hero-viewport) - var(--marquee-height));overflow:hidden;pointer-events:none;background:#071426;}
 .mav-hero-video video {display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.85) brightness(.8);}
 .mav-hero-video-shade {position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,20,38,.24),transparent 55%),linear-gradient(180deg,rgba(7,20,38,.7) 0%,rgba(7,20,38,.16) 32%,rgba(7,20,38,.12) 62%,rgba(7,20,38,.88) 100%);}
 .mav-home.intro-active {z-index:100;}
@@ -320,7 +348,7 @@
 .mav-intro-caption {position:absolute;bottom:clamp(24px,4vh,56px);right:clamp(22px,4vw,72px);font-size:clamp(12px,1.2vw,18px);letter-spacing:.18em;color:#F5F7FA;}
 .mav-intro-caption span {display:block;font-size:.55em;letter-spacing:.24em;text-align:right;color:#F5F7FA;margin-top:5px;}
 @media(max-width:767px) {.mav-intro-mark{width:96vw;height:58svh}.mav-intro-caption{right:22px;bottom:24px}}
-.mav-hero {height:calc(100svh - var(--marquee-height));position:relative;padding:0 clamp(22px,2.4vw,64px);}
+.mav-hero {height:calc(var(--hero-viewport) - var(--marquee-height));position:relative;padding:0 clamp(22px,2.4vw,64px);}
 .hero-location {position:absolute;z-index:4;top:132px;left:clamp(22px,2.4vw,64px);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#C0C0C0;display:flex;align-items:center;gap:10px;}
 .status-dot {display:inline-block;width:5px;height:5px;background:#1A2FFB;border-radius:50%;box-shadow:0 0 12px #1A2FFB;}
 .hero-outline {position:absolute;top:31%;left:2.4vw;right:2.4vw;height:31%;border:1px solid #242830;border-radius:74px;mask-image:linear-gradient(90deg,#071426,transparent 32%,transparent 68%,#071426);}
@@ -491,10 +519,11 @@
 }
 @media(max-width:767px), (max-width:1023px) and (max-aspect-ratio:2/3) {.home-footer-brand{display:none}.brand-logo-mark{width:38px}.brand-logo-wordmark{width:145px}}
 @media(max-width:767px), (max-width:1023px) and (max-aspect-ratio:2/3) {
- .home-header{position:fixed;inset:0 0 auto;min-height:72px;padding:14px 18px;gap:10px;background:linear-gradient(180deg,#071426e8,#07142680);backdrop-filter:blur(12px)}
+ .site-masthead:has(.home-header){position:sticky}
+ .home-header{min-height:72px;padding:14px 18px;gap:10px;background:linear-gradient(180deg,#071426e8,#07142680);backdrop-filter:blur(12px)}
  .home-header-scrolled{background:#071426f2;border-bottom:1px solid #F5F7FA24}
  .home-menu-toggle{min-height:44px;white-space:nowrap}
- .home-mobile-nav{top:72px;bottom:0;padding-bottom:max(28px,env(safe-area-inset-bottom));height:calc(100dvh - 72px)}
+ .home-mobile-nav{position:absolute;top:100%;bottom:auto;padding-bottom:max(28px,env(safe-area-inset-bottom));height:calc(100dvh - var(--brand-strip-height) - 72px)}
  .mav-hero-video,.mav-hero{height:clamp(720px,100svh,980px);min-height:0}
  .mav-hero{padding-inline:18px}
  .hero-location{top:104px;left:18px}
@@ -504,6 +533,13 @@
  .hero-bottom{left:18px;right:18px;bottom:max(25px,env(safe-area-inset-bottom))}
  .scroll-down{display:none}
  .motion-toggle{position:absolute;top:84px;bottom:auto;right:12px;min-width:44px;min-height:44px;justify-content:center}
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  /* Keep the second line clear of the fixed 32px edge tag. */
+  .hero-title { right: 44px; }
+}
+@media (max-width: 350px) {
+  .hero-location { right: 64px; top: 106px; transform: translateY(-50%); }
 }
 @media (min-width:768px) and (max-width:1023px) and (max-aspect-ratio:2/3) {
  html{font-size:20px}
@@ -539,7 +575,7 @@
 }
 @media(max-width:767px), (max-width:1023px) and (max-aspect-ratio:2/3) {
  .mav-home{--marquee-font:30px;--marquee-height:58px}
- .mav-hero-video,.mav-hero{height:calc(100svh - var(--marquee-height));min-height:0}
+ .mav-hero-video,.mav-hero{height:calc(var(--hero-viewport) - var(--marquee-height));min-height:0}
  .services-marquee{padding:12px 0 14px}
  .services-marquee-set a,.services-marquee-set span{font-size:var(--marquee-font);line-height:1}
 }

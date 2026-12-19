@@ -50,7 +50,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`absolute inset-x-0 top-full z-50 transition-all duration-300 ${
         scrolled || open || pathname.startsWith("/services") || pathname === "/projects"
           ? "border-b border-ink-700 bg-ink-950/92 backdrop-blur-xl"
           : "border-b border-transparent"
@@ -173,7 +173,7 @@ export function Header() {
       {open && (
         <div
           id="mobile-nav"
-          className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-ink-700 bg-ink-950 lg:hidden"
+          className="h-[calc(100dvh-72px-var(--brand-strip-height))] overflow-y-auto border-t border-ink-700 bg-ink-950 lg:hidden"
         >
           <nav aria-label="Mobile" className="container-x py-6">
             {primaryNav.map((item) => (

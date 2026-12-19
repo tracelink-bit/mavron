@@ -17,7 +17,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 100svh;
+  min-height: var(--hero-viewport);
   padding: 105px 36px 82px;
   overflow: hidden;
   isolation: isolate;

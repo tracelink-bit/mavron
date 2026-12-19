@@ -62,7 +62,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Header />
+        <div className="site-masthead">
+          <p className="brand-strip">
+            <strong>Mechanical Excellence.</strong>{" "}
+            <span>Built to hold.</span>
+          </p>
+          <Header />
+        </div>
         <main id="main">{children}</main>
         <Footer />
         <BrandingTag />

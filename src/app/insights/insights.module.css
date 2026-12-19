@@ -18,7 +18,7 @@
 
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: var(--hero-viewport);
   overflow: hidden;
   isolation: isolate;
   background: #071426;
@@ -79,7 +79,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100svh;
+  min-height: var(--hero-viewport);
   max-width: 1600px;
   margin: 0 auto;
   padding: 130px clamp(25px, 6.3vw, 110px) 110px;
