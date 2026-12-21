@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BrandingTag } from "@/components/BrandingTag";
+import { BrandStrip } from "@/components/BrandStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, site } from "@/lib/site";
 import { graph, localBusinessSchemas, organizationSchema, websiteSchema } from "@/lib/seo";
@@ -63,10 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <div className="site-masthead">
-          <p className="brand-strip">
-            <strong>Mechanical Excellence.</strong>{" "}
-            <span>Built to hold.</span>
-          </p>
+          <BrandStrip />
           <Header />
         </div>
         <main id="main">{children}</main>

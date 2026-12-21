@@ -309,20 +309,68 @@
 .site-masthead:has(.home-header) { position: relative; }
 .brand-strip {
   display: flex;
-  align-items: center;
-  justify-content: center;
   height: 100%;
   background: var(--color-forge-500);
   color: white;
-  font-size: clamp(12px, 1vw, 14px);
-  font-weight: 450;
+  font-size: clamp(12px, 1.05vw, 14px);
+  font-weight: 550;
   line-height: 1.2;
 }
-.brand-strip strong { font-weight: 650; }
-.brand-strip span {
-  margin-left: 14px;
-  padding-left: 14px;
-  border-left: 1px solid rgb(255 255 255 / 50%);
+.brand-strip-window {
+  flex: 1;
+  overflow: hidden;
+}
+.brand-strip-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: brand-scroll 21s linear infinite;
+}
+@keyframes brand-scroll {
+  to { transform: translateX(-20%); }
+}
+.brand-strip-track p {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 25vw;
+  white-space: nowrap;
+}
+.brand-strip-track span {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.5vw, 44px);
+  padding-left: clamp(20px, 2.5vw, 44px);
+}
+.brand-strip-track span::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .7;
+}
+.brand-strip button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  border-left: 1px solid rgb(255 255 255 / 30%);
+  cursor: pointer;
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .brand-strip-window:hover .brand-strip-track { animation-play-state: paused; }
+}
+body:has(.mav-home.motion-paused) .brand-strip-track {
+  animation-play-state: paused;
+}
+body:has(.mav-home.motion-paused) .brand-strip button { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-strip-window { overflow-x: auto; scrollbar-width: none; }
+  .brand-strip-track { animation: none; margin: auto; }
+  .brand-strip-track p[aria-hidden="true"], .brand-strip button { display: none; }
+  .brand-strip-track span:last-child { padding-right: 20px; }
+  .brand-strip-track span:last-child::after { display: none; }
 }
 .home-header {position:absolute;inset:100% 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:25px clamp(22px,2.4vw,64px);color:#F5F7FA;background:transparent;}
 .home-header>a {flex-shrink:0;}
